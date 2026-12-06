@@ -1,5 +1,10 @@
 ---
 title: 'Weeknotes: 2025-05-17'
+category: weeknote
+tags:
+  - travel
+  - music
+  - food-and-drink
 publishedDate: 2026-05-17T17:56:27.428Z
 ---
 

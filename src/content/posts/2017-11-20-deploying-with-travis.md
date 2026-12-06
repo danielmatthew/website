@@ -1,5 +1,11 @@
 ---
 title: Automating the Build Process with Travis-CI
+tags:
+  - ci
+  - travis-ci
+  - aws
+  - jekyll
+  - this-site
 published: true
 publishedDate: 2017-11-20
 ---

@@ -1,6 +1,8 @@
 ---
 
 title: Ensure A Table Fills Its Containing Element
+tags:
+  - css
 publishedDate: 2014-01-24
 ---
 

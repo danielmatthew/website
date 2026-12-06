@@ -1,6 +1,9 @@
 ---
 
 title: JavaScript Callbacks
+tags:
+  - javascript
+  - functions
 publishedDate: 2013-05-28
 ---
 A callback is a method designated to handle the response of an AJAX call once it gets back to your method.

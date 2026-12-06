@@ -1,5 +1,8 @@
 ---
 title: Variable Scope in JavaScript
+tags:
+  - javascript
+  - scope
 publishedDate: 2013-05-18
 ---
 

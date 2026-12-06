@@ -1,5 +1,9 @@
 ---
 title: this and that in JavaScript
+tags:
+  - javascript
+  - functions
+  - scope
 publishedDate: 2015-04-24
 ---
 

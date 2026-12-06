@@ -1,5 +1,7 @@
 ---
 title: JavaScript's Ternary Operator
+tags:
+  - javascript
 publishedDate: 2015-05-27
 ---
 

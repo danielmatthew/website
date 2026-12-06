@@ -2,6 +2,12 @@
 title: "Weeknotes: 2020-10-25"
 description: A summary of the past week.
 category: weeknote
+tags:
+  - cycling
+  - health
+  - books
+  - tv
+  - film
 syndicate: false
 published: true
 publishedDate: 2020-10-25

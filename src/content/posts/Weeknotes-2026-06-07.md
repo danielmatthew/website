@@ -1,5 +1,13 @@
 ---
 title: 'Weeknotes: 2026-06-07'
+category: weeknote
+tags:
+  - accessibility
+  - screen-readers
+  - nvda
+  - testing
+  - games
+  - tv
 publishedDate: 2026-06-09T15:58:49.679Z
 published: true
 ---

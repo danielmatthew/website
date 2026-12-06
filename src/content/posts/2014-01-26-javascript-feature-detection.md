@@ -1,6 +1,9 @@
 ---
 
 title: JavaScript Feature Detection
+tags:
+  - javascript
+  - browsers
 publishedDate: 2014-01-26
 ---
 

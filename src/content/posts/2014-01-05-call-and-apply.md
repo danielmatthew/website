@@ -1,6 +1,9 @@
 ---
 
 title: call() and apply()
+tags:
+  - javascript
+  - functions
 publishedDate: 2014-01-05
 ---
 

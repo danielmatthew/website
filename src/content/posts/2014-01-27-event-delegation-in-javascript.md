@@ -1,6 +1,9 @@
 ---
 
 title: Event Delegation In JavaScript
+tags:
+  - javascript
+  - dom
 publishedDate: 2014-01-27
 ---
 

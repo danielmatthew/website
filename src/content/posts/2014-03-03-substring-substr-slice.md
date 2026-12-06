@@ -1,5 +1,7 @@
 ---
 title: Substring, Substr, and Slice.
+tags:
+  - javascript
 publishedDate: 2014-03-03
 ---
 

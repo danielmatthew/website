@@ -1,11 +1,13 @@
 ---
 title: "Accessible Web Components: Tabs"
 description: The process of creating and publishing an accessible tabbed interface web component
-published: true
 tags:
   - web-components
   - accessibility
   - side-projects
+  - aria
+  - npm
+published: true
 publishedDate: 2020-07-12
 ---
 

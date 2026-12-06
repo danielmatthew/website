@@ -6,6 +6,7 @@ tags:
   - lerna
   - monorepo
   - github
+  - ci
 syndicate: false
 published: true
 publishedDate: 2020-08-01

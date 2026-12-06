@@ -1,5 +1,9 @@
 ---
 title: JavaScript's 'let' keyword
+tags:
+  - javascript
+  - es6
+  - scope
 publishedDate: 2015-04-01
 ---
 

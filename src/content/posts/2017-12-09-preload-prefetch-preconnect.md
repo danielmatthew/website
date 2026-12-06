@@ -1,5 +1,9 @@
 ---
 title: Preload, Prefetch, and Preconnect
+tags:
+  - performance
+  - html
+  - http2
 published: true
 publishedDate: 2017-12-09
 ---

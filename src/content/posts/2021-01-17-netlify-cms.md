@@ -1,5 +1,9 @@
 ---
 title: Netlify CMS
+tags:
+  - cms
+  - this-site
+  - eleventy
 published: true
 publishedDate: 2021-01-17
 ---

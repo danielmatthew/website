@@ -1,5 +1,8 @@
 ---
 title: Remove Child Nodes In JavaScript
+tags:
+  - javascript
+  - dom
 published: true
 publishedDate: 2013-12-11
 ---

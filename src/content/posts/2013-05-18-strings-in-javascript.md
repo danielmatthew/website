@@ -2,7 +2,6 @@
 title: Strings in JavaScript
 tags:
   - javascript
-  - development
 publishedDate: 2013-05-18
 ---
 

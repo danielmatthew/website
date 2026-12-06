@@ -3,6 +3,11 @@ title: Goodbye Gatsby; Hello Eleventy!
 description: >-
   Porting the website from Gatsby to Eleventy, and the friends we made along the
   way.
+tags:
+  - this-site
+  - gatsby
+  - eleventy
+  - performance
 published: true
 publishedDate: '2020-07-05T00:00:00.000Z'
 ---

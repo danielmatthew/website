@@ -1,6 +1,10 @@
 ---
 
 title: Linked Lists
+tags:
+  - computer-science
+  - data-structures
+  - javascript
 publishedDate: 2014-01-23
 ---
 

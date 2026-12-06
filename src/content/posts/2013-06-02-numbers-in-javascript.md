@@ -2,7 +2,6 @@
 title: Numbers In JavaScript
 tags:
   - javascript
-  - development
 publishedDate: 2013-06-02
 ---
 ## The basics

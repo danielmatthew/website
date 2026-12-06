@@ -1,5 +1,8 @@
 ---
 title: Checking Date Equality in JavaScript
+tags:
+  - javascript
+  - dates
 published: true
 publishedDate: 2014-04-16
 ---

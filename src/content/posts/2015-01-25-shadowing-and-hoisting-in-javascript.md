@@ -1,5 +1,8 @@
 ---
 title: Shadowing And Hoisting In JavaScript
+tags:
+  - javascript
+  - scope
 published: true
 publishedDate: 2015-01-25
 ---

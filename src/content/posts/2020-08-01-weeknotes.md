@@ -2,6 +2,13 @@
 title: "Weeknotes: 2020-08-01"
 description: A summary of the past week.
 category: weeknote
+tags:
+  - design
+  - figma
+  - accessibility
+  - cycling
+  - running
+  - games
 syndicate: true
 published: true
 publishedDate: 2020-08-01

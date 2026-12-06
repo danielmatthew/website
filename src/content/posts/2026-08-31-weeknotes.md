@@ -2,6 +2,11 @@
 title: 'Weeknotes: 2026-08-31'
 slug: weeknotes-2026-08-31
 category: weeknote
+tags:
+  - running
+  - ultramarathon
+  - travel
+  - film
 publishedDate: 2026-08-31T11:56:37.963Z
 published: true
 ---

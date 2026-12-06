@@ -1,6 +1,9 @@
 ---
 
 title: The Path to Mastery
+tags:
+  - computer-science
+  - career
 publishedDate: 2014-01-22
 ---
 

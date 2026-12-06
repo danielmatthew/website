@@ -1,5 +1,8 @@
 ---
 title: The Difference Between Methods And Functions
+tags:
+  - javascript
+  - functions
 publishedDate: 2013-05-10
 ---
 

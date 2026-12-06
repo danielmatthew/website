@@ -1,6 +1,10 @@
 ---
 
 title: Adding a meta tag with JavaScript
+tags:
+  - javascript
+  - dom
+  - html
 publishedDate: 2013-09-25
 ---
 
