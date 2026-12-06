@@ -8,20 +8,23 @@ interface Props {
 
 const { category, tags } = Astro.props;
 ---
+<!-- Each span is a direct child of .meta, so its "·" separator lands outside the links -->
 <p class="meta post-taxonomy">
-  Filed under{" "}
-  <a class="p-category" href={`/notes/category/${category}/`}>{CATEGORY_LABELS[category]}</a>
+  <span>
+    Filed under{" "}
+    <a class="p-category" href={`/notes/category/${category}/`}>{CATEGORY_LABELS[category]}</a>
+  </span>
   {
     tags.length > 0 && (
-      <>
-        {" · Tagged "}
+      <span>
+        Tagged{" "}
         {tags.map((tag, i) => (
           <>
             <a class="p-category" href={`/notes/tags/${tag}/`}>#{tag}</a>
             {i < tags.length - 1 && ", "}
           </>
         ))}
-      </>
+      </span>
     )
   }
 </p>
