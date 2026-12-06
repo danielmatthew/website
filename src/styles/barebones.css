@@ -73,6 +73,11 @@
 
   --badge-bg: var(--beyond-the-stars);
   --badge-fg: var(--cream);
+
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --code-bg: color-mix(in hsl, var(--cream), var(--salmon) 6%);
+  --code-border: var(--border);
+  --code-muted: hsl(16 30% 38%);
 }
 
 @layer reset {
@@ -292,6 +297,100 @@
 
   :is(.socials, header) a:not(:hover) {
     text-decoration: none;
+  }
+
+  /* Code */
+  pre.astro-code {
+    position: relative;
+    max-width: min(100%, 80ch);
+    padding: var(--space-s);
+    padding-block-start: calc(var(--space-s) + 0.75em);
+    background-color: var(--code-bg) !important;
+    border: var(--border-width) solid var(--code-border);
+    border-radius: 8px;
+    font: 0.875rem/1.6 var(--mono);
+    overflow-x: auto;
+    tab-size: 2;
+  }
+
+  pre.astro-code code {
+    font: inherit;
+  }
+
+  pre.astro-code[data-language]:not([data-language='plaintext'])::before {
+    content: attr(data-language);
+    position: absolute;
+    inset-block-start: 0.5em;
+    inset-inline-end: 0.75em;
+    font: 600 0.7rem/1 var(--body);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--code-muted);
+  }
+
+  pre.astro-code:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  :not(pre) > code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    background-color: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Images and figures in post content */
+  :is(.e-content, .content) :is(img, iframe) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    background-color: var(--code-bg);
+    border: var(--border-width) solid var(--code-border);
+    border-radius: 8px;
+    box-shadow:
+      0 1px 2px hsl(16 30% 30% / 0.06),
+      0 6px 20px -6px hsl(16 30% 30% / 0.18);
+  }
+
+  :is(.e-content, .content) iframe {
+    width: 100%;
+  }
+
+  :is(.e-content, .content) :is(p:has(> img:only-child), figure) {
+    --flow-space: var(--space-m);
+    margin-block-end: var(--space-m);
+  }
+
+  :is(.e-content, .content) figcaption {
+    margin-block-start: var(--space-xs);
+    padding-inline-start: 0.75em;
+    border-inline-start: 2px solid var(--salmon);
+    font-size: var(--step--1, 0.875rem);
+    font-style: normal;
+    line-height: var(--leading-tight);
+    color: var(--code-muted);
+    text-wrap: pretty;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    pre.astro-code,
+    pre.astro-code span {
+      color: var(--shiki-dark) !important;
+      background-color: var(--shiki-dark-bg) !important;
+    }
+
+    pre.astro-code {
+      border-color: transparent;
+    }
+
+    pre.astro-code[data-language]::before {
+      color: #adbac7;
+    }
   }
 }
 
