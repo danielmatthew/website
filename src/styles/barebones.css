@@ -377,6 +377,25 @@
     text-wrap: pretty;
   }
 
+  /* Section breaks */
+  :is(.e-content, .content) hr {
+    --flow-space: var(--space-l);
+    margin-block-end: var(--space-l);
+    height: auto;
+    border: 0;
+    overflow: visible;
+    color: var(--salmon);
+    text-align: center;
+    line-height: 1;
+  }
+
+  :is(.e-content, .content) hr::before {
+    content: '\2022\2002\2022\2002\2022';
+    content: '\2022\2002\2022\2002\2022' / '';
+    font-size: var(--step-0);
+    letter-spacing: 0.25em;
+  }
+
   @media (prefers-color-scheme: dark) {
     pre.astro-code,
     pre.astro-code span {
