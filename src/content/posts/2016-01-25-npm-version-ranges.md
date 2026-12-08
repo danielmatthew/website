@@ -1,5 +1,8 @@
 ---
 title: npm 101 – Version Ranges
+tags:
+  - npm
+  - tooling
 
 published: true
 publishedDate: 2016-01-25

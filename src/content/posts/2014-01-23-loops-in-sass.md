@@ -1,6 +1,9 @@
 ---
 
 title: Loops in Sass
+tags:
+  - sass
+  - css
 publishedDate: 2014-01-23
 ---
 

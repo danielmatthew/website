@@ -1,6 +1,11 @@
 ---
 
 title: Using Grunt to Compile Sass
+tags:
+  - tooling
+  - grunt
+  - sass
+  - css
 publishedDate: 2014-01-19
 ---
 

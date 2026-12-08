@@ -1,5 +1,10 @@
 ---
 title: 'Weeknotes: 2026-05-03'
+category: weeknote
+tags:
+  - birdwatching
+  - ci
+  - gitlab
 publishedDate: 2026-05-03T00:00:00.000Z
 ---
 

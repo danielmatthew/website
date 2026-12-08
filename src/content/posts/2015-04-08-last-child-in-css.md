@@ -1,5 +1,7 @@
 ---
 title: last-child in CSS
+tags:
+  - css
 publishedDate: 2015-04-08
 ---
 

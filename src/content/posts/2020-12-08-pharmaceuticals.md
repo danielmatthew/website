@@ -1,5 +1,9 @@
 ---
 title: Pharmaceuticals
+tags:
+  - running
+  - health
+  - asthma
 syndicate: true
 published: true
 publishedDate: 2020-12-08

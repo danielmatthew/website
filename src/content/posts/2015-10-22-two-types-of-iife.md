@@ -1,5 +1,8 @@
 ---
 title: Two forms of IIFE
+tags:
+  - javascript
+  - functions
 published: true
 publishedDate: 2015-10-22
 ---

@@ -1,6 +1,9 @@
 ---
 
 title: JavaScript Constants
+tags:
+  - javascript
+  - es6
 publishedDate: 2015-03-26
 ---
 

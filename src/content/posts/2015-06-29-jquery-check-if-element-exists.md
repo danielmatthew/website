@@ -1,5 +1,9 @@
 ---
 title: Check whether a DOM element exists using jQuery
+tags:
+  - jquery
+  - dom
+  - javascript
 publishedDate: 2015-06-29
 ---
 

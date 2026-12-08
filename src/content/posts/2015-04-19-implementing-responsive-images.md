@@ -1,5 +1,9 @@
 ---
 title: Implementing Responsive Images
+tags:
+  - html
+  - performance
+  - this-site
 published: false
 publishedDate: 2015-04-19
 ---

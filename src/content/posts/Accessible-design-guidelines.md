@@ -1,5 +1,8 @@
 ---
 title: Accessible design guidelines
+tags:
+  - accessibility
+  - design
 publishedDate: 2026-05-06T21:33:13.898Z
 ---
 

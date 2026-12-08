@@ -1,5 +1,10 @@
 ---
 title: 'Weeknotes: 2025-11-30'
+category: weeknote
+tags:
+  - travel
+  - running
+  - health
 publishedDate: 2025-11-30T00:00:00.000Z
 ---
 

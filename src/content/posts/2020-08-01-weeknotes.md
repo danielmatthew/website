@@ -1,10 +1,14 @@
 ---
 title: "Weeknotes: 2020-08-01"
-metaDesc: A summary of the past week.
+description: A summary of the past week.
+category: weeknote
 tags:
-  - weeknotes
-  - august
-  - 2020
+  - design
+  - figma
+  - accessibility
+  - cycling
+  - running
+  - games
 syndicate: true
 published: true
 publishedDate: 2020-08-01

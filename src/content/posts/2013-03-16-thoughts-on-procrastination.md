@@ -1,5 +1,7 @@
 ---
 title: On Procrastination
+tags:
+  - productivity
 publishedDate: 2013-03-16
 published: false
 ---

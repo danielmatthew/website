@@ -1,6 +1,9 @@
 ---
 
 title: DOM Selectors 101
+tags:
+  - javascript
+  - dom
 publishedDate: 2013-06-22
 ---
 

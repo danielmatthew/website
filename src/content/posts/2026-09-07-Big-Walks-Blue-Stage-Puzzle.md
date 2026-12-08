@@ -1,5 +1,7 @@
 ---
 title: Big Walk's Blue Stage Puzzle
+tags:
+  - games
 publishedDate: 2026-09-07T22:05:17.742Z
 published: true
 ---

@@ -1,5 +1,7 @@
 ---
 title: Global Accessibility Awareness Day 2026
+tags:
+  - accessibility
 publishedDate: 2026-05-21T19:02:02.804Z
 published: true
 ---

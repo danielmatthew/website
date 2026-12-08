@@ -1,6 +1,9 @@
 ---
 
 title: Get The Day Of The Week In JavaScript
+tags:
+  - javascript
+  - dates
 publishedDate: 2014-01-27
 ---
 

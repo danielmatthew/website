@@ -1,6 +1,8 @@
 ---
 
 title: Flavours of Linux
+tags:
+  - linux
 publishedDate: 2014-01-21
 ---
 

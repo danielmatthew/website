@@ -1,6 +1,9 @@
 ---
 
 title: Finding Child Elements In JavaScript
+tags:
+  - javascript
+  - dom
 publishedDate: 2013-12-10
 ---
 

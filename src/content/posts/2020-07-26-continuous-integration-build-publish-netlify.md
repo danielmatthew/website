@@ -1,12 +1,15 @@
 ---
 title: Using continuous integration to build, test, and publish with Netlify
-metaDesc: In which I document using Travis CI to build, test, and publish an eleventy-generated static site to Netlify
-published: true
+description: In which I document using Travis CI to build, test, and publish an eleventy-generated static site to Netlify
 tags:
   - netlify
   - eleventy
   - travis-ci
   - cypress
+  - ci
+  - testing
+  - this-site
+published: true
 publishedDate: 2020-07-26
 ---
 

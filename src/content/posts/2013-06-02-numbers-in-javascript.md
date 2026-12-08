@@ -1,8 +1,7 @@
 ---
-
 title: Numbers In JavaScript
-featured: true
-tags: javascript development
+tags:
+  - javascript
 publishedDate: 2013-06-02
 ---
 ## The basics

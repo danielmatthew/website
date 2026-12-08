@@ -1,6 +1,10 @@
 ---
 
 title: Replace Contents Of Element In JavaScript
+tags:
+  - javascript
+  - dom
+  - jquery
 publishedDate: 2013-12-15
 ---
 

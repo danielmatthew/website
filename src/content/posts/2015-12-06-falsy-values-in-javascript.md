@@ -1,5 +1,7 @@
 ---
 title: Truthy and Falsy Values in JavaScript
+tags:
+  - javascript
 publishedDate: 2015-12-06
 ---
 

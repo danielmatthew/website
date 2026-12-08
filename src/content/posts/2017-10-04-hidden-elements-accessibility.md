@@ -1,5 +1,10 @@
 ---
 title: Hide An Element From A Screenreader
+tags:
+  - accessibility
+  - aria
+  - screen-readers
+  - voiceover
 published: true
 publishedDate: 2017-10-04
 ---

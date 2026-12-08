@@ -1,5 +1,7 @@
 ---
 title: setTimeout and setInterval
+tags:
+  - javascript
 publishedDate: 2015-04-21
 ---
 

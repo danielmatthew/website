@@ -1,5 +1,9 @@
 ---
 title: Function declarations versus function expressions
+tags:
+  - javascript
+  - functions
+  - scope
 publishedDate: 2013-05-23
 ---
 ### Function declaration

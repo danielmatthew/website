@@ -1,5 +1,12 @@
 ---
 title: 'Empty date input, Chrome, and VoiceOver'
+tags:
+  - accessibility
+  - screen-readers
+  - voiceover
+  - chrome
+  - html
+  - browsers
 publishedDate: 2026-10-16T20:41:27.171Z
 published: true
 evergreen: false

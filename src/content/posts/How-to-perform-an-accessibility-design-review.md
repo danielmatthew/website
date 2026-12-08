@@ -1,5 +1,8 @@
 ---
 title: How to perform an accessibility design review
+tags:
+  - accessibility
+  - design
 publishedDate: 2026-05-05T20:28:47.744Z
 ---
 

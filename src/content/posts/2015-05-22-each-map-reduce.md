@@ -1,5 +1,8 @@
 ---
 title: Each, Map, and Reduce
+tags:
+  - javascript
+  - functional-programming
 publishedDate: 2015-05-22
 ---
 

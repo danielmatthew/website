@@ -1,5 +1,8 @@
 ---
 title: Exclude folders in Jekyll
+tags:
+  - jekyll
+  - this-site
 published: true
 publishedDate: 2014-01-18
 ---

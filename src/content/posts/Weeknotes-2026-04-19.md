@@ -1,5 +1,10 @@
 ---
 title: 'Weeknotes: 2026-04-19'
+category: weeknote
+tags:
+  - career
+  - accessibility
+  - theatre
 publishedDate: 2026-04-19T00:00:00.000Z
 ---
 

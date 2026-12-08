@@ -1,5 +1,10 @@
 ---
 title: 'Weeknotes: 2026-04-26'
+category: weeknote
+tags:
+  - birdwatching
+  - gardening
+  - this-site
 publishedDate: 2026-04-26T00:00:00.000Z
 ---
 

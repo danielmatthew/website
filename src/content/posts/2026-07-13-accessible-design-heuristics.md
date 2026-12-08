@@ -1,5 +1,9 @@
 ---
 title: Accessible Design Heuristics
+tags:
+  - accessibility
+  - design
+  - side-projects
 publishedDate: 2026-07-13T19:09:37.165Z
 published: false
 ---
