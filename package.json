@@ -9,7 +9,7 @@
     "@stackblitz/sdk": "^1.11.0",
     "@svgdotjs/svg.js": "^3.2.8",
     "@timohausmann/quadtree-js": "^1.2.6",
-    "astro": "^7.3.8",
+    "astro": "^7.4.7",
     "tinacms": "^3.14.3"
   },
   "devDependencies": {
