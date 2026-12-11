@@ -61,23 +61,78 @@
   --bg-400: 46 28.3% 82%;
   --bg-500: 47 27% 71%;
 
-  --border: color-mix(in hsl, var(--pinky), var(--salmon) 20%);
+  /* Salmon on navy is 3.9:1, so dark mode links use a lighter salmon (6.8:1) */
+  --salmon-light: #f0937f;
+
+  --border: light-dark(
+    color-mix(in hsl, var(--pinky), var(--salmon) 20%),
+    color-mix(in hsl, var(--beyond-the-stars), var(--cream) 20%)
+  );
   --border-width: 1px;
+  --link-underline: 2px;
 
-  --link: var(--neon-blue2);
+  --link: light-dark(var(--neon-blue2), var(--salmon-light));
 
-  --colour-bg: var(--pinky);
+  --colour-bg: light-dark(var(--pinky), var(--beyond-the-stars));
   --colour-primary: var(--neon-blue2);
 
-  --text-dark: var(--neon-blue2);
+  --text-dark: light-dark(var(--neon-blue2), var(--cream));
 
-  --badge-bg: var(--beyond-the-stars);
-  --badge-fg: var(--cream);
+  --badge-bg: light-dark(var(--beyond-the-stars), var(--cream));
+  --badge-fg: light-dark(var(--cream), var(--beyond-the-stars));
 
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-  --code-bg: color-mix(in hsl, var(--cream), var(--salmon) 6%);
+  --code-bg: light-dark(color-mix(in hsl, var(--cream), var(--salmon) 6%), #22272e);
   --code-border: var(--border);
-  --code-muted: hsl(16 30% 38%);
+  --code-muted: light-dark(hsl(16 30% 38%), #adbac7);
+
+  /* Typeface setting; --sans-serif feeds --body and --titles */
+  &[data-font="atkinson"] {
+    --sans-serif: var(--font-atkinson), sans-serif;
+  }
+
+  &[data-font="system"] {
+    --sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Text size setting. Every --step-* and --space-* is in rem, so the whole
+     scale grows together, on top of the browser's own font size */
+  font-size: calc(var(--font-scale, 1) * 100%);
+
+  &[data-size="112"] { --font-scale: 1.125; }
+  &[data-size="125"] { --font-scale: 1.25; }
+  &[data-size="150"] { --font-scale: 1.5; }
+
+  /* Theme setting: the <meta name="color-scheme"> is "light dark" (follow
+     the system) unless the user picked one, and author CSS must mirror it */
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  /* More contrast: the setting, or the OS preference */
+  &[data-contrast="more"] {
+    --text-dark: light-dark(#000, #fff);
+    --colour-bg: light-dark(#fff, #000);
+    --link: light-dark(#0000c8, #ffc2b5);
+    --border: light-dark(#000, #fff);
+    --border-width: 2px;
+    --link-underline: 3px;
+    --code-muted: light-dark(#000, #fff);
+  }
+
+  @media (prefers-contrast: more) {
+    --text-dark: light-dark(#000, #fff);
+    --colour-bg: light-dark(#fff, #000);
+    --link: light-dark(#0000c8, #ffc2b5);
+    --border: light-dark(#000, #fff);
+    --border-width: 2px;
+    --link-underline: 3px;
+    --code-muted: light-dark(#000, #fff);
+  }
 }
 
 @layer reset {
@@ -136,6 +191,18 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+  /* The same, for the Reduce motion setting */
+  html[data-motion="reduce"]:focus-within {
+    scroll-behavior: auto;
+  }
+  [data-motion="reduce"] *,
+  [data-motion="reduce"] *::before,
+  [data-motion="reduce"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 
   svg {
@@ -242,7 +309,7 @@
 
   a,
   [aria-current] {
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: var(--link-underline);
     text-underline-offset: 0.2ex;
   }
 
@@ -396,20 +463,11 @@
     letter-spacing: 0.25em;
   }
 
-  @media (prefers-color-scheme: dark) {
-    pre.astro-code,
-    pre.astro-code span {
-      color: var(--shiki-dark) !important;
-      background-color: var(--shiki-dark-bg) !important;
-    }
-
-    pre.astro-code {
-      border-color: transparent;
-    }
-
-    pre.astro-code[data-language]::before {
-      color: #adbac7;
-    }
+  /* Shiki emits --shiki-light/--shiki-dark (defaultColor: false), so
+     syntax colours follow color-scheme, including the user's theme setting */
+  pre.astro-code,
+  pre.astro-code span {
+    color: light-dark(var(--shiki-light), var(--shiki-dark));
   }
 }
 
@@ -561,15 +619,13 @@
 }
 
 @layer theme {
+  /* Tokens resolve through light-dark() in :root */
   body {
-    color: light-dark(var(--text-dark), var(--cream));
     color: var(--text-dark);
-    background-color: light-dark(var(--colour-bg), var(--beyond-the-stars));
     background-color: var(--colour-bg);
   }
 
   a {
-    color: light-dark(var(--link), var(--salmon));
     color: var(--link);
   }
 

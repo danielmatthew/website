@@ -1,18 +1,36 @@
 ---
+import SettingsDialog from "./SettingsDialog.astro";
+
 const currentPath = Astro.url.pathname;
 ---
 
 <header class="banner">
   <a href="#main" class="skip-link visually-hidden-focusable">Skip to content</a>
 
-  <div>
+  <div class="masthead">
     <a href="/" class="logo">Dan Matthew</a>
+    <button type="button" class="settings-trigger" commandfor="settings" command="show-modal">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          d="M4 7h10M18 7h2M4 17h2M10 17h10"></path>
+        <circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <circle cx="8" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      </svg>
+      Settings
+    </button>
   </div>
 
   <nav>
     <a href="/notes/" aria-current={currentPath === "/notes/" ? "page" : undefined}>Notes</a>
   </nav>
 </header>
+
+<SettingsDialog />
+
 <style>
   .announcement {
     display: block;
@@ -21,5 +39,37 @@ const currentPath = Astro.url.pathname;
     margin-block-end: var(--space-s);
     font-size: var(--step--1);
     font-weight: 600;
+  }
+
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+
+  .settings-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-s);
+    border: var(--border-width) solid var(--text-dark);
+    border-radius: 999rem;
+    background-color: transparent;
+    color: var(--text-dark);
+    font-size: var(--step--1);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .settings-trigger:hover {
+    background-color: color-mix(in srgb, var(--text-dark) 10%, transparent);
+  }
+
+  .settings-trigger:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
   }
 </style>
