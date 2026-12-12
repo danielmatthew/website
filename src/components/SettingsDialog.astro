@@ -1,0 +1,343 @@
+---
+/**
+ * Display settings: theme, typeface, text size, more contrast, reduce motion.
+ *
+ * Settings are stored as JSON under localStorage "site-settings", holding only
+ * values that differ from the defaults. An inline script in BaseLayout.astro
+ * applies them before first paint; this component edits them and applies
+ * changes straight away, so there is no Save step.
+ */
+import ThemeToggle from "./ThemeToggle.astro";
+
+const fonts = [
+  { value: "plex", label: "IBM Plex Sans", family: "var(--font-ibm-plex)" },
+  { value: "atkinson", label: "Atkinson Hyperlegible", family: "var(--font-atkinson)" },
+  { value: "system", label: "System font", family: "system-ui, sans-serif" },
+];
+
+const sizes = [
+  { value: "100", label: "Default" },
+  { value: "112", label: "Large" },
+  { value: "125", label: "Larger" },
+  { value: "150", label: "Largest" },
+];
+---
+
+<dialog id="settings" class="settings" aria-labelledby="settings-title" closedby="any">
+  <form method="dialog" class="flow">
+    <div class="settings-header">
+      <h1 id="settings-title">Settings</h1>
+      <button class="close" value="close" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+        <span class="visually-hidden">Close settings</span>
+      </button>
+    </div>
+
+    <ThemeToggle />
+
+    <fieldset>
+      <legend>Typeface</legend>
+      {
+        fonts.map((font, i) => (
+          <label class="option" style={`font-family: ${font.family}`}>
+            <input type="radio" name="font" value={font.value} checked={i === 0} />
+            {font.label}
+          </label>
+        ))
+      }
+    </fieldset>
+
+    <fieldset>
+      <legend>Text size</legend>
+      <div class="sizes">
+        {
+          sizes.map((size, i) => (
+            <label class="option">
+              <input type="radio" name="size" value={size.value} checked={i === 0} />
+              {size.label}
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Accessibility</legend>
+      <div class="option-group">
+        <label class="option">
+          <input type="checkbox" name="contrast" aria-describedby="contrast-hint" />
+          More contrast
+        </label>
+        <p class="hint" id="contrast-hint">
+          Uses black and white with stronger borders and underlines.
+          <span class="if-os-contrast">Your device already asks for more contrast, so it stays on either way.</span>
+        </p>
+      </div>
+      <div class="option-group">
+        <label class="option">
+          <input type="checkbox" name="motion" aria-describedby="motion-hint" />
+          Reduce motion
+        </label>
+        <p class="hint" id="motion-hint">
+          Turns off animations and page transitions.
+          <span class="if-os-motion">Your device already asks for reduced motion, so it stays on either way.</span>
+        </p>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="secondary" data-reset>Reset to defaults</button>
+      <button value="done">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<style>
+  .settings {
+    inline-size: min(32rem, calc(100vw - 2 * var(--space-s)));
+    max-block-size: calc(100dvh - 2 * var(--space-s));
+    padding: var(--space-m);
+    border: var(--border-width) solid var(--border);
+    border-radius: 12px;
+    background-color: var(--colour-bg);
+    color: var(--text-dark);
+    font-size: var(--step-0);
+  }
+
+  /* Stop scrolling inside the dialog chaining to the page behind it */
+  .settings:modal {
+    overscroll-behavior: contain;
+  }
+
+  .settings::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgb(0 38 66 / 0.6);
+  }
+
+  form {
+    --flow-space: var(--space-m);
+  }
+
+  .settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+  }
+
+  h1 {
+    font-size: var(--step-2);
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-block-end: var(--space-2xs);
+    font-weight: 600;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: 2.75rem;
+    cursor: pointer;
+  }
+
+  .sizes {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-s);
+  }
+
+  input {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0;
+    accent-color: var(--link);
+    cursor: pointer;
+  }
+
+  .option-group + .option-group {
+    margin-block-start: var(--space-2xs);
+  }
+
+  .hint {
+    margin-block-start: calc(-1 * var(--space-3xs));
+    padding-inline-start: calc(1.25rem + var(--space-2xs));
+    font-size: var(--step--1);
+    color: var(--code-muted);
+  }
+
+  .if-os-contrast,
+  .if-os-motion {
+    display: none;
+  }
+
+  @media (prefers-contrast: more) {
+    .if-os-contrast {
+      display: inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .if-os-motion {
+      display: inline;
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2xs);
+    padding-block-start: var(--space-s);
+    border-block-start: var(--border-width) solid var(--border);
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-s);
+    border: var(--border-width) solid var(--text-dark);
+    border-radius: 999rem;
+    background-color: var(--text-dark);
+    color: var(--colour-bg);
+    font-size: var(--step--1);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button.secondary,
+  button.close {
+    background-color: transparent;
+    color: var(--text-dark);
+  }
+
+  button.close {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    inline-size: 2.75rem;
+  }
+
+  button:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  type Settings = {
+    theme?: "light" | "dark";
+    font?: string;
+    size?: string;
+    contrast?: boolean;
+    motion?: boolean;
+  };
+
+  const KEY = "site-settings";
+  const DEFAULTS = { theme: "system", font: "plex", size: "100" };
+
+  const dialog = document.querySelector<HTMLDialogElement>("#settings")!;
+  const form = dialog.querySelector("form")!;
+  const root = document.documentElement;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')!;
+
+  const read = (): Settings => {
+    try {
+      return JSON.parse(localStorage.getItem(KEY) ?? "{}") ?? {};
+    } catch {
+      return {};
+    }
+  };
+
+  const setData = (name: string, value?: string) => {
+    if (value) root.dataset[name] = value;
+    else delete root.dataset[name];
+  };
+
+  /** Mirrors the inline script in BaseLayout.astro */
+  const apply = (s: Settings) => {
+    meta.content = s.theme ?? "light dark";
+    setData("font", s.font);
+    setData("size", s.size);
+    setData("contrast", s.contrast ? "more" : undefined);
+    setData("motion", s.motion ? "reduce" : undefined);
+  };
+
+  /** Store only what differs from the defaults */
+  const fromForm = (): Settings => {
+    const data = new FormData(form);
+    const s: Settings = {};
+    const theme = data.get("theme");
+    const font = String(data.get("font"));
+    const size = String(data.get("size"));
+    if (theme === "light" || theme === "dark") s.theme = theme;
+    if (font !== DEFAULTS.font) s.font = font;
+    if (size !== DEFAULTS.size) s.size = size;
+    if (data.has("contrast")) s.contrast = true;
+    if (data.has("motion")) s.motion = true;
+    return s;
+  };
+
+  const toForm = (s: Settings) => {
+    const check = (name: string, value: string) => {
+      const input = form.querySelector<HTMLInputElement>(`[name="${name}"][value="${value}"]`);
+      if (input) input.checked = true;
+    };
+    check("theme", s.theme ?? DEFAULTS.theme);
+    check("font", s.font ?? DEFAULTS.font);
+    check("size", s.size ?? DEFAULTS.size);
+    form.querySelector<HTMLInputElement>('[name="contrast"]')!.checked = !!s.contrast;
+    form.querySelector<HTMLInputElement>('[name="motion"]')!.checked = !!s.motion;
+  };
+
+  const save = (s: Settings) => {
+    apply(s);
+    try {
+      if (Object.keys(s).length) localStorage.setItem(KEY, JSON.stringify(s));
+      else localStorage.removeItem(KEY);
+    } catch {
+      // Storage blocked: the settings still apply to this page
+    }
+  };
+
+  form.addEventListener("change", () => save(fromForm()));
+
+  form.querySelector("[data-reset]")!.addEventListener("click", () => {
+    toForm({});
+    save({});
+  });
+
+  // Keep in step with changes made in another tab
+  addEventListener("storage", (e) => {
+    if (e.key !== KEY && e.key !== null) return;
+    const s = read();
+    apply(s);
+    toForm(s);
+  });
+
+  toForm(read());
+
+  // Invoker commands are Baseline only since Dec 2025: open it by hand where missing
+  if (!("commandForElement" in HTMLButtonElement.prototype)) {
+    document
+      .querySelectorAll<HTMLButtonElement>('[commandfor="settings"][command="show-modal"]')
+      .forEach((button) => button.addEventListener("click", () => dialog.showModal()));
+  }
+</script>

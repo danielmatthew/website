@@ -68,7 +68,9 @@ export default defineConfig({
   markdown: {
     shikiConfig: {
       themes: { light: 'github-light-default', dark: 'github-dark-dimmed' },
-      defaultColor: 'light',
+      // Emit only --shiki-light/--shiki-dark, so code blocks follow the page's
+      // color-scheme (and the user's theme setting) through light-dark()
+      defaultColor: false,
       wrap: false,
       transformers: [accessibleComments()],
     },
@@ -84,6 +86,13 @@ export default defineConfig({
       name: 'IBM Plex Sans',
       cssVariable: '--font-ibm-plex',
       weights: [400, 600, 700],
+      display: 'swap',
+    },
+    {
+      provider: fontProviders.bunny(),
+      name: 'Atkinson Hyperlegible',
+      cssVariable: '--font-atkinson',
+      weights: [400, 700],
       display: 'swap',
     },
   ],
