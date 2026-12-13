@@ -66,10 +66,17 @@
 
   --border: light-dark(
     color-mix(in hsl, var(--pinky), var(--salmon) 20%),
-    color-mix(in hsl, var(--beyond-the-stars), var(--cream) 20%)
+    color-mix(in oklab, var(--beyond-the-stars), var(--cream) 20%)
   );
   --border-width: 1px;
   --link-underline: 2px;
+
+  /* Raised surfaces (dialogs) need a border that holds up against the navy
+     backdrop; mixing in oklab gives a neutral slate rather than mid blue */
+  --surface-border: light-dark(
+    var(--border),
+    color-mix(in oklab, var(--beyond-the-stars), var(--cream) 40%)
+  );
 
   --link: light-dark(var(--neon-blue2), var(--salmon-light));
 
@@ -119,6 +126,7 @@
     --colour-bg: light-dark(#fff, #000);
     --link: light-dark(#0000c8, #ffc2b5);
     --border: light-dark(#000, #fff);
+    --surface-border: light-dark(#000, #fff);
     --border-width: 2px;
     --link-underline: 3px;
     --code-muted: light-dark(#000, #fff);
@@ -129,6 +137,7 @@
     --colour-bg: light-dark(#fff, #000);
     --link: light-dark(#0000c8, #ffc2b5);
     --border: light-dark(#000, #fff);
+    --surface-border: light-dark(#000, #fff);
     --border-width: 2px;
     --link-underline: 3px;
     --code-muted: light-dark(#000, #fff);
