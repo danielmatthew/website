@@ -22,6 +22,36 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Apply saved display settings before first paint. Keep this tiny; the
+         settings dialog (SettingsDialog.astro) owns reading and writing them. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        let s = {};
+        try {
+          s = JSON.parse(localStorage.getItem("site-settings")) || {};
+        } catch {}
+        if (s.theme === "light" || s.theme === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = s.theme;
+        }
+        if (s.font) root.dataset.font = s.font;
+        if (s.size) root.dataset.size = s.size;
+        if (s.contrast) root.dataset.contrast = "more";
+        if (s.motion) root.dataset.motion = "reduce";
+
+        // CSS can't turn @view-transition off from an attribute, so skip it here
+        addEventListener("pagereveal", (e) => {
+          if (
+            e.viewTransition &&
+            (root.dataset.motion === "reduce" ||
+              matchMedia("(prefers-reduced-motion: reduce)").matches)
+          ) {
+            e.viewTransition.skipTransition();
+          }
+        });
+      })();
+    </script>
     <title>{pageTitle}</title>
 
     {description && <meta name="description" content={description} />}
@@ -38,6 +68,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     {description && <meta name="twitter:description" content={description} />}
 
     <Font cssVariable="--font-ibm-plex" preload />
+    <!-- Not preloaded: @font-face only downloads once the typeface is chosen -->
+    <Font cssVariable="--font-atkinson" />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
