@@ -6,17 +6,24 @@ published: true
 syndicate: true
 ---
 
+Updated December 16th to include Trenitalia and Sainsburys.
+
+***
+
 Forget Spotify Wrapped: it’s time for How Many Times Was My Data Stolen This Year Wrapped.
 
 1. Gumtree
 2. 1Password
 3. Snowleader
 4. Aja Hotels
-5. Deutsche Bahn
-6. Manchester Airport Group
-7. Rituals Cosmetics
-8. Outside.co.uk
-9. Condé Nast: Didn’t contact me directly, only found out via HIBP
-10. Eurail BV: Goodbye to my passport details
+5. Trenitalia
+6. Deutsche Bahn
+7. Manchester Airport Group
+8. Rituals Cosmetics
+9. Outside.co.uk
+10. Condé Nast: Didn’t contact me directly, only found out via HIBP
+11. Eurail BV: Goodbye to my passport details
 
 Who's next?
+
+1. Sainsburys
