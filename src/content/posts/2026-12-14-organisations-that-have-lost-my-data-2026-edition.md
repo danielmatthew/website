@@ -6,10 +6,6 @@ published: true
 syndicate: true
 ---
 
-Updated December 16th to include Trenitalia and Sainsburys.
-
-***
-
 Forget Spotify Wrapped: it’s time for How Many Times Was My Data Stolen This Year Wrapped.
 
 1. Gumtree
@@ -23,7 +19,12 @@ Forget Spotify Wrapped: it’s time for How Many Times Was My Data Stolen This Y
 9. Outside.co.uk
 10. Condé Nast: Didn’t contact me directly, only found out via HIBP
 11. Eurail BV: Goodbye to my passport details
+12. Sainsbury’s
+13. Simba, courtesy of Yotpo
 
+\
 Who's next?
 
-1. Sainsburys
+* Updated December 17th to include Simba.\
+  Updated December 16th to include Trenitalia and Sainsburys.
+
