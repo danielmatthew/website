@@ -6,6 +6,7 @@ interface Props {
 
 const { date, class: className } = Astro.props;
 ---
+
 <time class:list={["meta", className]} datetime={date.toISOString()}>
-  {date.toLocaleDateString('en-GB')}
+  {date.toLocaleDateString("en-GB")}
 </time>

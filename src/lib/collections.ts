@@ -1,12 +1,15 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
-import type { Category } from './taxonomy';
+import { getCollection, type CollectionEntry } from "astro:content";
+import type { Category } from "./taxonomy";
 
-type Post = CollectionEntry<'posts'>;
+type Post = CollectionEntry<"posts">;
 
 export async function getPublishedPosts(): Promise<Post[]> {
-  const posts = await getCollection('posts', ({ data }) => data.published !== false);
+  const posts = await getCollection(
+    "posts",
+    ({ data }) => data.published !== false,
+  );
   return posts.sort(
-    (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()
+    (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf(),
   );
 }
 
@@ -23,11 +26,15 @@ export async function getEvergreenPosts(): Promise<Post[]> {
 }
 
 export async function getPostsByTag(tag: string): Promise<Post[]> {
-  return (await getPublishedPosts()).filter((post) => post.data.tags.includes(tag));
+  return (await getPublishedPosts()).filter((post) =>
+    post.data.tags.includes(tag),
+  );
 }
 
 export async function getPostsByCategory(category: Category): Promise<Post[]> {
-  return (await getPublishedPosts()).filter((post) => post.data.category === category);
+  return (await getPublishedPosts()).filter(
+    (post) => post.data.category === category,
+  );
 }
 
 // Tag → number of published posts, sorted alphabetically
@@ -41,13 +48,18 @@ export async function getAllTags(): Promise<Map<string, number>> {
   return new Map([...counts].sort(([a], [b]) => a.localeCompare(b)));
 }
 
-export async function getPublishedArticles(): Promise<CollectionEntry<'articles'>[]> {
-  const articles = await getCollection('articles', ({ data }) => data.published !== false);
+export async function getPublishedArticles(): Promise<
+  CollectionEntry<"articles">[]
+> {
+  const articles = await getCollection(
+    "articles",
+    ({ data }) => data.published !== false,
+  );
   return articles.sort(
-    (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()
+    (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf(),
   );
 }
 
-export async function getPublishedWork(): Promise<CollectionEntry<'work'>[]> {
-  return getCollection('work', ({ data }) => data.draft !== true);
+export async function getPublishedWork(): Promise<CollectionEntry<"work">[]> {
+  return getCollection("work", ({ data }) => data.draft !== true);
 }

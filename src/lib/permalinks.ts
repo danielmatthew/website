@@ -12,7 +12,10 @@ export function filenameId(file: string): string {
 
 // Feed entry ID: kept on the filename-based URL so feed readers don't
 // treat posts as new now that their URLs have changed
-export function feedId(siteUrl: string, post: { id: string; filePath?: string }): string {
+export function feedId(
+  siteUrl: string,
+  post: { id: string; filePath?: string },
+): string {
   const id = post.filePath ? filenameId(post.filePath) : post.id;
   return `${siteUrl.replace(/\/$/, "")}/notes/${id}/`;
 }

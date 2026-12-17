@@ -9,7 +9,7 @@ function buildToC(headings) {
   const parentHeadings = new Map();
 
   headings.forEach((h) => {
-    const heading = {...h, subheadings: []};
+    const heading = { ...h, subheadings: [] };
 
     parentHeadings.set(heading.depth, heading);
 
@@ -23,8 +23,11 @@ function buildToC(headings) {
   return toc;
 }
 ---
+
 <nav class="toc">
   <ol>
-    {toc.map((heading) => <TableOfContentsHeading heading={heading} />)}
+    {toc.map((heading) => (
+      <TableOfContentsHeading heading={heading} />
+    ))}
   </ol>
 </nav>
