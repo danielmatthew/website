@@ -1,13 +1,13 @@
 ---
 const { title } = Astro.props;
-const currentPath = Astro.url.pathname;
 ---
+
 <hgroup class="hero">
   <div class="flow">
-  <h1>{title}</h1>
+    <h1>{title}</h1>
 
-  <slot name="header-extras"/>
-</div>
+    <slot name="header-extras" />
+  </div>
   <!-- {
     currentPath === "/" ? (
         <svg id="circles" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="filter: url(#displacementFilter)">

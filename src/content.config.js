@@ -1,12 +1,12 @@
 import { defineCollection } from "astro:content";
-import { glob, file } from "astro/loaders";
+import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { CATEGORIES, slugifyTag } from "./lib/taxonomy";
 import { postId } from "./lib/permalinks";
 
 export const collections = {
   work: defineCollection({
-    loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/work" }),
+    loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/work" }),
     schema: z.object({
       title: z.string(),
       description: z.string(),
@@ -20,7 +20,7 @@ export const collections = {
   }),
   posts: defineCollection({
     loader: glob({
-      pattern: '**/[^_]*.{md,mdx}',
+      pattern: "**/[^_]*.{md,mdx}",
       base: "./src/content/posts",
       generateId: ({ entry, data }) => postId(entry, data.slug),
     }),
@@ -51,7 +51,10 @@ export const collections = {
       .strict(),
   }),
   articles: defineCollection({
-    loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/articles" }),
+    loader: glob({
+      pattern: "**/[^_]*.{md,mdx}",
+      base: "./src/content/articles",
+    }),
     schema: z.object({
       title: z.string(),
       publishedDate: z

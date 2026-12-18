@@ -11,7 +11,11 @@ import ThemeToggle from "./ThemeToggle.astro";
 
 const fonts = [
   { value: "plex", label: "IBM Plex Sans", family: "var(--font-ibm-plex)" },
-  { value: "atkinson", label: "Atkinson Hyperlegible", family: "var(--font-atkinson)" },
+  {
+    value: "atkinson",
+    label: "Atkinson Hyperlegible",
+    family: "var(--font-atkinson)",
+  },
   { value: "system", label: "System font", family: "system-ui, sans-serif" },
 ];
 
@@ -23,7 +27,12 @@ const sizes = [
 ];
 ---
 
-<dialog id="settings" class="settings" aria-labelledby="settings-title" closedby="any">
+<dialog
+  id="settings"
+  class="settings"
+  aria-labelledby="settings-title"
+  closedby="any"
+>
   <form method="dialog" class="flow">
     <div class="settings-header">
       <h1 id="settings-title">Settings</h1>
@@ -34,7 +43,8 @@ const sizes = [
             stroke="currentColor"
             stroke-width="2"
             stroke-linecap="round"
-            d="M6 6l12 12M18 6 6 18"></path>
+            d="M6 6l12 12M18 6 6 18"
+          ></path>
         </svg>
         <span class="visually-hidden">Close settings</span>
       </button>
@@ -44,27 +54,33 @@ const sizes = [
 
     <fieldset>
       <legend>Typeface</legend>
-      {
-        fonts.map((font, i) => (
-          <label class="option" style={`font-family: ${font.family}`}>
-            <input type="radio" name="font" value={font.value} checked={i === 0} />
-            {font.label}
-          </label>
-        ))
-      }
+      {fonts.map((font, i) => (
+        <label class="option" style={`font-family: ${font.family}`}>
+          <input
+            type="radio"
+            name="font"
+            value={font.value}
+            checked={i === 0}
+          />
+          {font.label}
+        </label>
+      ))}
     </fieldset>
 
     <fieldset>
       <legend>Text size</legend>
       <div class="sizes">
-        {
-          sizes.map((size, i) => (
-            <label class="option">
-              <input type="radio" name="size" value={size.value} checked={i === 0} />
-              {size.label}
-            </label>
-          ))
-        }
+        {sizes.map((size, i) => (
+          <label class="option">
+            <input
+              type="radio"
+              name="size"
+              value={size.value}
+              checked={i === 0}
+            />
+            {size.label}
+          </label>
+        ))}
       </div>
     </fieldset>
 
@@ -72,12 +88,19 @@ const sizes = [
       <legend>Accessibility</legend>
       <div class="option-group">
         <label class="option">
-          <input type="checkbox" name="contrast" aria-describedby="contrast-hint" />
+          <input
+            type="checkbox"
+            name="contrast"
+            aria-describedby="contrast-hint"
+          />
           More contrast
         </label>
         <p class="hint" id="contrast-hint">
           Uses black and white with stronger borders and underlines.
-          <span class="if-os-contrast">Your device already asks for more contrast, so it stays on either way.</span>
+          <span class="if-os-contrast">
+            Your device already asks for more contrast, so it stays on either
+            way.
+          </span>
         </p>
       </div>
       <div class="option-group">
@@ -87,13 +110,18 @@ const sizes = [
         </label>
         <p class="hint" id="motion-hint">
           Turns off animations and page transitions.
-          <span class="if-os-motion">Your device already asks for reduced motion, so it stays on either way.</span>
+          <span class="if-os-motion">
+            Your device already asks for reduced motion, so it stays on either
+            way.
+          </span>
         </p>
       </div>
     </fieldset>
 
     <div class="actions">
-      <button type="button" class="secondary" data-reset>Reset to defaults</button>
+      <button type="button" class="secondary" data-reset>
+        Reset to defaults
+      </button>
       <button value="done">Done</button>
     </div>
   </form>
@@ -256,7 +284,9 @@ const sizes = [
   const dialog = document.querySelector<HTMLDialogElement>("#settings")!;
   const form = dialog.querySelector("form")!;
   const root = document.documentElement;
-  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')!;
+  const meta = document.querySelector<HTMLMetaElement>(
+    'meta[name="color-scheme"]',
+  )!;
 
   const read = (): Settings => {
     try {
@@ -297,14 +327,18 @@ const sizes = [
 
   const toForm = (s: Settings) => {
     const check = (name: string, value: string) => {
-      const input = form.querySelector<HTMLInputElement>(`[name="${name}"][value="${value}"]`);
+      const input = form.querySelector<HTMLInputElement>(
+        `[name="${name}"][value="${value}"]`,
+      );
       if (input) input.checked = true;
     };
     check("theme", s.theme ?? DEFAULTS.theme);
     check("font", s.font ?? DEFAULTS.font);
     check("size", s.size ?? DEFAULTS.size);
-    form.querySelector<HTMLInputElement>('[name="contrast"]')!.checked = !!s.contrast;
-    form.querySelector<HTMLInputElement>('[name="motion"]')!.checked = !!s.motion;
+    form.querySelector<HTMLInputElement>('[name="contrast"]')!.checked =
+      !!s.contrast;
+    form.querySelector<HTMLInputElement>('[name="motion"]')!.checked =
+      !!s.motion;
   };
 
   const save = (s: Settings) => {
@@ -337,7 +371,11 @@ const sizes = [
   // Invoker commands are Baseline only since Dec 2025: open it by hand where missing
   if (!("commandForElement" in HTMLButtonElement.prototype)) {
     document
-      .querySelectorAll<HTMLButtonElement>('[commandfor="settings"][command="show-modal"]')
-      .forEach((button) => button.addEventListener("click", () => dialog.showModal()));
+      .querySelectorAll<HTMLButtonElement>(
+        '[commandfor="settings"][command="show-modal"]',
+      )
+      .forEach((button) =>
+        button.addEventListener("click", () => dialog.showModal()),
+      );
   }
 </script>

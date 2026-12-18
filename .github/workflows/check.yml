@@ -9,6 +9,7 @@ on:
       - 'astro.config.mjs'
       - 'tsconfig.json'
       - 'package.json'
+      - 'eslint.config.mjs'
 
 jobs:
   check:
@@ -26,6 +27,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install
+
+      - name: Lint
+        run: pnpm lint
 
       - name: Type check
         run: pnpm check

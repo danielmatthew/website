@@ -1,16 +1,15 @@
 ---
 import "../styles/barebones.css";
-import { Font } from 'astro:assets';
+import { Font } from "astro:assets";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 
 interface Props {
   title?: string | undefined;
   description?: string | undefined;
-  modifier?: string | undefined;
 }
 
-const { title, description, modifier } = Astro.props;
+const { title, description } = Astro.props;
 
 const siteTitle = "Dan Matthew — accessibility and design systems consultant";
 const pageTitle = title ? `${title} | Dan Matthew` : siteTitle;
@@ -31,7 +30,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         let s = {};
         try {
           s = JSON.parse(localStorage.getItem("site-settings")) || {};
-        } catch {}
+        } catch {
+          // Unreadable or malformed settings: fall back to defaults
+        }
         if (s.theme === "light" || s.theme === "dark") {
           document.querySelector('meta[name="color-scheme"]').content = s.theme;
         }
@@ -80,9 +81,22 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#fd7b2b" />
     <meta name="msapplication-TileColor" content="#fd7b2b" />
     <meta name="theme-color" content="hsl(0, 0%, 99%)" />
-    <link rel="alternate" type="application/rss+xml" title="Dan Matthew" href="/feed.xml" />
-    <link rel="alternate" type="application/feed+json" title="Dan Matthew" href="/feed.json" />
-    <link rel="webmention" href="https://webmention.io/danmatthew.co.uk/webmention" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Dan Matthew"
+      href="/feed.xml"
+    />
+    <link
+      rel="alternate"
+      type="application/feed+json"
+      title="Dan Matthew"
+      href="/feed.json"
+    />
+    <link
+      rel="webmention"
+      href="https://webmention.io/danmatthew.co.uk/webmention"
+    />
     <link rel="me" href="https://front-end.social/@danielm" />
     <link rel="me" href="https://bsky.app/profile/danmatthew.co.uk" />
   </head>

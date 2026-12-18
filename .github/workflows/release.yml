@@ -30,6 +30,8 @@ jobs:
         run: pnpm install
 
       - name: Release
-        run: pnpm dlx semantic-release
+        # Pinned: semantic-release 26+ requires Node >=26.13; .nvmrc is Node 24.
+        # Bump this together with .nvmrc.
+        run: pnpm dlx semantic-release@25
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

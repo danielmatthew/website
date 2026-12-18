@@ -30,19 +30,19 @@ class MiniGl {
     const _miniGl = this,
       debug_output =
         -1 !== document.location.search.toLowerCase().indexOf("debug=webgl");
-    (_miniGl.canvas = canvas),
+    ((_miniGl.canvas = canvas),
       (_miniGl.gl = _miniGl.canvas.getContext("webgl", {
         antialias: true,
       })),
-      (_miniGl.meshes = []);
+      (_miniGl.meshes = []));
     const context = _miniGl.gl;
-    width && height && this.setSize(width, height),
+    (width && height && this.setSize(width, height),
       _miniGl.lastDebugMsg,
       (_miniGl.debug =
         debug && debug_output
           ? function (e) {
               const t = new Date();
-              t - _miniGl.lastDebugMsg > 1e3 && console.log("---"),
+              (t - _miniGl.lastDebugMsg > 1e3 && console.log("---"),
                 console.log(
                   t.toLocaleTimeString() +
                     Array(Math.max(0, 32 - e.length)).join(" ") +
@@ -50,7 +50,7 @@ class MiniGl {
                     ": ",
                   ...Array.from(arguments).slice(1),
                 ),
-                (_miniGl.lastDebugMsg = t);
+                (_miniGl.lastDebugMsg = t));
             }
           : () => {}),
       Object.defineProperties(_miniGl, {
@@ -79,11 +79,12 @@ class MiniGl {
                   )
                   .join("\n");
               }
-              (material.uniforms = uniforms), (material.uniformInstances = []);
+              ((material.uniforms = uniforms),
+                (material.uniformInstances = []));
 
               const prefix =
                 "\n              precision highp float;\n            ";
-              (material.vertexSource = `\n              ${prefix}\n              attribute vec4 position;\n              attribute vec2 uv;\n              attribute vec2 uvNorm;\n              ${getUniformVariableDeclarations(_miniGl.commonUniforms, "vertex")}\n              ${getUniformVariableDeclarations(uniforms, "vertex")}\n              ${vertexShaders}\n            `),
+              ((material.vertexSource = `\n              ${prefix}\n              attribute vec4 position;\n              attribute vec2 uv;\n              attribute vec2 uvNorm;\n              ${getUniformVariableDeclarations(_miniGl.commonUniforms, "vertex")}\n              ${getUniformVariableDeclarations(uniforms, "vertex")}\n              ${vertexShaders}\n            `),
                 (material.Source = `\n              ${prefix}\n              ${getUniformVariableDeclarations(_miniGl.commonUniforms, "fragment")}\n              ${getUniformVariableDeclarations(uniforms, "fragment")}\n              ${fragments}\n            `),
                 (material.vertexShader = getShaderByType(
                   context.VERTEX_SHADER,
@@ -103,7 +104,7 @@ class MiniGl {
                 ) || console.error(context.getProgramInfoLog(material.program)),
                 context.useProgram(material.program),
                 material.attachUniforms(void 0, _miniGl.commonUniforms),
-                material.attachUniforms(void 0, material.uniforms);
+                material.attachUniforms(void 0, material.uniforms));
             }
             //t = uniform
             attachUniforms(name, uniforms) {
@@ -139,8 +140,8 @@ class MiniGl {
           enumerable: !1,
           value: class {
             constructor(e) {
-              (this.type = "float"), Object.assign(this, e);
-              (this.typeFn =
+              ((this.type = "float"), Object.assign(this, e));
+              ((this.typeFn =
                 {
                   float: "1f",
                   int: "1i",
@@ -149,7 +150,7 @@ class MiniGl {
                   vec4: "4fv",
                   mat4: "Matrix4fv",
                 }[this.type] || "1f"),
-                this.update();
+                this.update());
             }
             update(value) {
               void 0 !== this.value &&
@@ -202,7 +203,7 @@ class MiniGl {
           enumerable: !1,
           value: class {
             constructor(width, height, n, i, orientation) {
-              context.createBuffer(),
+              (context.createBuffer(),
                 (this.attributes = {
                   position: new _miniGl.Attribute({
                     target: context.ARRAY_BUFFER,
@@ -223,11 +224,11 @@ class MiniGl {
                   }),
                 }),
                 this.setTopology(n, i),
-                this.setSize(width, height, orientation);
+                this.setSize(width, height, orientation));
             }
             setTopology(e = 1, t = 1) {
               const n = this;
-              (n.xSegCount = e),
+              ((n.xSegCount = e),
                 (n.ySegCount = t),
                 (n.vertexCount = (n.xSegCount + 1) * (n.ySegCount + 1)),
                 (n.quadCount = n.xSegCount * n.ySegCount * 2),
@@ -235,7 +236,7 @@ class MiniGl {
                 (n.attributes.uvNorm.values = new Float32Array(
                   2 * n.vertexCount,
                 )),
-                (n.attributes.index.values = new Uint16Array(3 * n.quadCount));
+                (n.attributes.index.values = new Uint16Array(3 * n.quadCount)));
               for (let e = 0; e <= n.ySegCount; e++)
                 for (let t = 0; t <= n.xSegCount; t++) {
                   const i = e * (n.xSegCount + 1) + t;
@@ -249,7 +250,7 @@ class MiniGl {
                     t < n.xSegCount && e < n.ySegCount)
                   ) {
                     const s = e * n.xSegCount + t;
-                    (n.attributes.index.values[6 * s] = i),
+                    ((n.attributes.index.values[6 * s] = i),
                       (n.attributes.index.values[6 * s + 1] =
                         i + 1 + n.xSegCount),
                       (n.attributes.index.values[6 * s + 2] = i + 1),
@@ -257,21 +258,21 @@ class MiniGl {
                       (n.attributes.index.values[6 * s + 4] =
                         i + 1 + n.xSegCount),
                       (n.attributes.index.values[6 * s + 5] =
-                        i + 2 + n.xSegCount);
+                        i + 2 + n.xSegCount));
                   }
                 }
-              n.attributes.uv.update(),
+              (n.attributes.uv.update(),
                 n.attributes.uvNorm.update(),
                 n.attributes.index.update(),
                 _miniGl.debug("Geometry.setTopology", {
                   uv: n.attributes.uv,
                   uvNorm: n.attributes.uvNorm,
                   index: n.attributes.index,
-                });
+                }));
             }
             setSize(width = 1, height = 1, orientation = "xz") {
               const geometry = this;
-              (geometry.width = width),
+              ((geometry.width = width),
                 (geometry.height = height),
                 (geometry.orientation = orientation),
                 (geometry.attributes.position.values &&
@@ -279,7 +280,7 @@ class MiniGl {
                     3 * geometry.vertexCount) ||
                   (geometry.attributes.position.values = new Float32Array(
                     3 * geometry.vertexCount,
-                  ));
+                  )));
               const o = width / -2,
                 r = height / -2,
                 segment_width = width / geometry.xSegCount,
@@ -289,18 +290,18 @@ class MiniGl {
                 for (let xIndex = 0; xIndex <= geometry.xSegCount; xIndex++) {
                   const r = o + xIndex * segment_width,
                     l = yIndex * (geometry.xSegCount + 1) + xIndex;
-                  (geometry.attributes.position.values[
+                  ((geometry.attributes.position.values[
                     3 * l + "xyz".indexOf(orientation[0])
                   ] = r),
                     (geometry.attributes.position.values[
                       3 * l + "xyz".indexOf(orientation[1])
-                    ] = -t);
+                    ] = -t));
                 }
               }
-              geometry.attributes.position.update(),
+              (geometry.attributes.position.update(),
                 _miniGl.debug("Geometry.setSize", {
                   position: geometry.attributes.position,
-                });
+                }));
             }
           },
         },
@@ -309,7 +310,7 @@ class MiniGl {
           value: class {
             constructor(geometry, material) {
               const mesh = this;
-              (mesh.geometry = geometry),
+              ((mesh.geometry = geometry),
                 (mesh.material = material),
                 (mesh.wireframe = !1),
                 (mesh.attributeInstances = []),
@@ -324,10 +325,10 @@ class MiniGl {
                 _miniGl.meshes.push(mesh),
                 _miniGl.debug("Mesh.constructor", {
                   mesh: mesh,
-                });
+                }));
             }
             draw() {
-              context.useProgram(this.material.program),
+              (context.useProgram(this.material.program),
                 this.material.uniformInstances.forEach(
                   ({ uniform: e, location: t }) => e.update(t),
                 ),
@@ -339,7 +340,7 @@ class MiniGl {
                   this.geometry.attributes.index.values.length,
                   context.UNSIGNED_SHORT,
                   0,
-                );
+                ));
             }
             remove() {
               _miniGl.meshes = _miniGl.meshes.filter((e) => e != this);
@@ -350,11 +351,11 @@ class MiniGl {
           enumerable: !1,
           value: class {
             constructor(e) {
-              (this.type = context.FLOAT),
+              ((this.type = context.FLOAT),
                 (this.normalized = !1),
                 (this.buffer = context.createBuffer()),
                 Object.assign(this, e),
-                this.update();
+                this.update());
             }
             update() {
               void 0 !== this.values &&
@@ -382,7 +383,7 @@ class MiniGl {
               );
             }
             use(e) {
-              context.bindBuffer(this.target, this.buffer),
+              (context.bindBuffer(this.target, this.buffer),
                 this.target === context.ARRAY_BUFFER &&
                   (context.enableVertexAttribArray(e),
                   context.vertexAttribPointer(
@@ -392,11 +393,11 @@ class MiniGl {
                     this.normalized,
                     0,
                     0,
-                  ));
+                  )));
             }
           },
         },
-      });
+      }));
     const a = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
     _miniGl.commonUniforms = {
       projectionMatrix: new _miniGl.Uniform({
@@ -418,7 +419,7 @@ class MiniGl {
     };
   }
   setSize(e = 640, t = 480) {
-    (this.width = e),
+    ((this.width = e),
       (this.height = t),
       (this.canvas.width = e),
       (this.canvas.height = t),
@@ -428,11 +429,11 @@ class MiniGl {
       this.debug("MiniGL.setSize", {
         width: e,
         height: t,
-      });
+      }));
   }
   //left, right, top, bottom, near, far
   setOrthographicCamera(e = 0, t = 0, n = 0, i = -2e3, s = 2e3) {
-    (this.commonUniforms.projectionMatrix.value = [
+    ((this.commonUniforms.projectionMatrix.value = [
       2 / this.width,
       0,
       0,
@@ -453,12 +454,12 @@ class MiniGl {
       this.debug(
         "setOrthographicCamera",
         this.commonUniforms.projectionMatrix.value,
-      );
+      ));
   }
   render() {
-    this.gl.clearColor(0, 0, 0, 0),
+    (this.gl.clearColor(0, 0, 0, 0),
       this.gl.clearDepth(1),
-      this.meshes.forEach((e) => e.draw());
+      this.meshes.forEach((e) => e.draw()));
   }
 }
 
@@ -480,7 +481,7 @@ function e(object, propertyName, val) {
 //Gradient object
 class Gradient {
   constructor(...t) {
-    e(this, "el", void 0),
+    (e(this, "el", void 0),
       e(this, "cssVarRetries", 0),
       e(this, "maxCssVarRetries", 200),
       e(this, "angle", 0),
@@ -521,19 +522,19 @@ class Gradient {
       e(this, "isGradientLegendVisible", !1),
       e(this, "isMouseDown", !1),
       e(this, "handleScroll", () => {
-        clearTimeout(this.scrollingTimeout),
+        (clearTimeout(this.scrollingTimeout),
           (this.scrollingTimeout = setTimeout(
             this.handleScrollEnd,
             this.scrollingRefreshDelay,
           )),
           this.isGradientLegendVisible && this.hideGradientLegend(),
-          this.conf.playing && ((this.isScrolling = !0), this.pause());
+          this.conf.playing && ((this.isScrolling = !0), this.pause()));
       }),
       e(this, "handleScrollEnd", () => {
-        (this.isScrolling = !1), this.isIntersecting && this.play();
+        ((this.isScrolling = !1), this.isIntersecting && this.play());
       }),
       e(this, "resize", () => {
-        (this.width = window.innerWidth),
+        ((this.width = window.innerWidth),
           this.minigl.setSize(this.width, this.height),
           this.minigl.setOrthographicCamera(),
           (this.xSegCount = Math.ceil(this.width * this.conf.density[0])),
@@ -541,7 +542,7 @@ class Gradient {
           this.mesh.geometry.setTopology(this.xSegCount, this.ySegCount),
           this.mesh.geometry.setSize(this.width, this.height),
           (this.mesh.material.uniforms.u_shadow_power.value =
-            this.width < 600 ? 5 : 6);
+            this.width < 600 ? 5 : 6));
       }),
       e(this, "handleMouseDown", (e) => {
         this.isGradientLegendVisible &&
@@ -560,13 +561,13 @@ class Gradient {
             this.isMouseDown)
           ) {
             let e = 160;
-            this.isMetaKey && (e = -160), (this.t += e);
+            (this.isMetaKey && (e = -160), (this.t += e));
           }
-          (this.mesh.material.uniforms.u_time.value = this.t),
-            this.minigl.render();
+          ((this.mesh.material.uniforms.u_time.value = this.t),
+            this.minigl.render());
         }
         if (0 !== this.last && this.isStatic)
-          return this.minigl.render(), void this.disconnect();
+          return (this.minigl.render(), void this.disconnect());
         /*this.isIntersecting && */ (this.conf.playing || this.isMouseDown) &&
           requestAnimationFrame(this.animate);
       }),
@@ -582,16 +583,16 @@ class Gradient {
         this.conf.playing = false;
       }),
       e(this, "play", () => {
-        requestAnimationFrame(this.animate), (this.conf.playing = true);
+        (requestAnimationFrame(this.animate), (this.conf.playing = true));
       }),
       e(this, "initGradient", (selector) => {
         this.el = document.querySelector(selector);
         this.connect();
         return this;
-      });
+      }));
   }
   async connect() {
-    (this.shaderFiles = {
+    ((this.shaderFiles = {
       vertex:
         "varying vec3 v_color;\n\nvoid main() {\n  float time = u_time * u_global.noiseSpeed;\n\n  vec2 noiseCoord = resolution * uvNorm * u_global.noiseFreq;\n\n  vec2 st = 1. - uvNorm.xy;\n\n  //\n  // Tilting the plane\n  //\n\n  // Front-to-back tilt\n  float tilt = resolution.y / 2.0 * uvNorm.y;\n\n  // Left-to-right angle\n  float incline = resolution.x * uvNorm.x / 2.0 * u_vertDeform.incline;\n\n  // Up-down shift to offset incline\n  float offset = resolution.x / 2.0 * u_vertDeform.incline * mix(u_vertDeform.offsetBottom, u_vertDeform.offsetTop, uv.y);\n\n  //\n  // Vertex noise\n  //\n\n  float noise = snoise(vec3(\n    noiseCoord.x * u_vertDeform.noiseFreq.x + time * u_vertDeform.noiseFlow,\n    noiseCoord.y * u_vertDeform.noiseFreq.y,\n    time * u_vertDeform.noiseSpeed + u_vertDeform.noiseSeed\n  )) * u_vertDeform.noiseAmp;\n\n  // Fade noise to zero at edges\n  noise *= 1.0 - pow(abs(uvNorm.y), 2.0);\n\n  // Clamp to 0\n  noise = max(0.0, noise);\n\n  vec3 pos = vec3(\n    position.x,\n    position.y + tilt + incline + noise - offset,\n    position.z\n  );\n\n  //\n  // Vertex color, to be passed to fragment shader\n  //\n\n  if (u_active_colors[0] == 1.) {\n    v_color = u_baseColor;\n  }\n\n  for (int i = 0; i < u_waveLayers_length; i++) {\n    if (u_active_colors[i + 1] == 1.) {\n      WaveLayers layer = u_waveLayers[i];\n\n      float noise = smoothstep(\n        layer.noiseFloor,\n        layer.noiseCeil,\n        snoise(vec3(\n          noiseCoord.x * layer.noiseFreq.x + time * layer.noiseFlow,\n          noiseCoord.y * layer.noiseFreq.y,\n          time * layer.noiseSpeed + layer.noiseSeed\n        )) / 2.0 + 0.5\n      );\n\n      v_color = blendNormal(v_color, layer.color, pow(noise, 4.));\n    }\n  }\n\n  //\n  // Finish\n  //\n\n  gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);\n}",
       noise:
@@ -616,16 +617,16 @@ class Gradient {
             this.el &&
               ((this.computedCanvasStyle = getComputedStyle(this.el)),
               this.waitForCssVars());
-          }));
+          })));
   }
   disconnect() {
-    this.scrollObserver &&
+    (this.scrollObserver &&
       (window.removeEventListener("scroll", this.handleScroll),
       window.removeEventListener("mousedown", this.handleMouseDown),
       window.removeEventListener("mouseup", this.handleMouseUp),
       window.removeEventListener("keydown", this.handleKeyDown),
       this.scrollObserver.disconnect()),
-      window.removeEventListener("resize", this.resize);
+      window.removeEventListener("resize", this.resize));
   }
   initMaterial() {
     this.uniforms = {
@@ -744,9 +745,9 @@ class Gradient {
     );
   }
   initMesh() {
-    (this.material = this.initMaterial()),
+    ((this.material = this.initMaterial()),
       (this.geometry = new this.minigl.PlaneGeometry()),
-      (this.mesh = new this.minigl.Mesh(this.geometry, this.material));
+      (this.mesh = new this.minigl.Mesh(this.geometry, this.material)));
   }
   shouldSkipFrame(e) {
     return (
@@ -757,7 +758,7 @@ class Gradient {
     );
   }
   updateFrequency(e) {
-    (this.freqX += e), (this.freqY += e);
+    ((this.freqX += e), (this.freqY += e));
   }
   toggleColor(index) {
     this.activeColors[index] = 0 === this.activeColors[index] ? 1 : 0;
@@ -768,15 +769,15 @@ class Gradient {
       document.body.classList.add("isGradientLegendVisible"));
   }
   hideGradientLegend() {
-    (this.isGradientLegendVisible = !1),
-      document.body.classList.remove("isGradientLegendVisible");
+    ((this.isGradientLegendVisible = !1),
+      document.body.classList.remove("isGradientLegendVisible"));
   }
   init() {
-    this.initGradientColors(),
+    (this.initGradientColors(),
       this.initMesh(),
       this.resize(),
       requestAnimationFrame(this.animate),
-      window.addEventListener("resize", this.resize);
+      window.addEventListener("resize", this.resize));
   }
   /*
    * Waiting for the css variables to become available, usually on page load before we can continue.
@@ -790,7 +791,7 @@ class Gradient {
           .getPropertyValue("--gradient-color-1")
           .indexOf("#")
     )
-      this.init(), this.addIsLoadedClass();
+      (this.init(), this.addIsLoadedClass());
     else {
       if (
         ((this.cssVarRetries += 1), this.cssVarRetries > this.maxCssVarRetries)

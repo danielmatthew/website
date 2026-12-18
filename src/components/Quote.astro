@@ -1,12 +1,11 @@
 ---
 const { fields } = Astro.props.quote;
 ---
+
 <blockquote class="card card--quote flow">
   <p>{fields.quote}</p>
   <div class="meta">
-    {fields.author && (
-      <span class="author">{fields.author}</span>
-    )}
+    {fields.author && <span class="author">{fields.author}</span>}
     {fields.authorOrganisation && (
       <span class="org">{fields.authorOrganisation}</span>
     )}

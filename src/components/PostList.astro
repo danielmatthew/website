@@ -11,13 +11,17 @@ interface Props {
 const { posts, ordered = true } = Astro.props;
 const List = ordered ? "ol" : "ul";
 ---
-<List class="content flow posts" style="--flow-space: var(--space-m);" role="list" reversed={ordered || undefined}>
-  {
-    posts.map((post) => (
-      <li>
-        <a href={`/notes/${post.id}/`}>{post.data.title}</a>
-        <FormattedDate date={post.data.publishedDate} />
-      </li>
-    ))
-  }
+
+<List
+  class="content flow posts"
+  style="--flow-space: var(--space-m);"
+  role="list"
+  reversed={ordered || undefined}
+>
+  {posts.map((post) => (
+    <li>
+      <a href={`/notes/${post.id}/`}>{post.data.title}</a>
+      <FormattedDate date={post.data.publishedDate} />
+    </li>
+  ))}
 </List>

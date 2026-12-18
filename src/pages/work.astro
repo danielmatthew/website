@@ -5,37 +5,36 @@ import Hero from "../components/Hero.astro";
 
 const projects = await getPublishedWork();
 ---
+
 <BaseLayout title="Work">
   <Hero title="Work" />
 
   <ol class="projects grid content flow posts" role="list">
-    {
-      projects.map((project) => (
-        <li class="card card--project">
-          <div class="project-listing">
-            <div class="card__content flow">
-              <a href={`/work/${project.id}/`} class="title">
-                {project.data.title}
-              </a>
-              <div class="meta">
-                <span class="org">Talis</span>
-                <time
-                  class="date"
-                  datetime={project.data.publishDate.toISOString()}
-                >
-                  {project.data.projectDate}
-                </time>
-              </div>
-              <p>{project.data.description}</p>
-              <ul class="roles" role="list">
-                {project.data.tags.map((tag: string) => (
-                  <li class="badge">{tag}</li>
-                ))}
-              </ul>
+    {projects.map((project) => (
+      <li class="card card--project">
+        <div class="project-listing">
+          <div class="card__content flow">
+            <a href={`/work/${project.id}/`} class="title">
+              {project.data.title}
+            </a>
+            <div class="meta">
+              <span class="org">Talis</span>
+              <time
+                class="date"
+                datetime={project.data.publishDate.toISOString()}
+              >
+                {project.data.projectDate}
+              </time>
             </div>
+            <p>{project.data.description}</p>
+            <ul class="roles" role="list">
+              {project.data.tags.map((tag: string) => (
+                <li class="badge">{tag}</li>
+              ))}
+            </ul>
           </div>
-        </li>
-      ))
-    }
+        </div>
+      </li>
+    ))}
   </ol>
 </BaseLayout>
