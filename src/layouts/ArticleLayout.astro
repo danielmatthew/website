@@ -1,24 +1,32 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-import Hero from '../components/Hero.astro';
+import Hero from "../components/Hero.astro";
 const { frontmatter } = Astro.props;
 ---
 
 <BaseLayout title={frontmatter.data.title}>
-<Hero />
-    <article class="wrapper">
-      <header>
-        <div class="flow masthead">
-          <h1>{frontmatter.data.title}</h1>
+  <Hero />
+  <article class="wrapper">
+    <header>
+      <div class="flow masthead">
+        <h1>{frontmatter.data.title}</h1>
 
-          {frontmatter.data.originalSource && <p class="lede">Originally published at <a href={frontmatter.data.originalSource.url}>{frontmatter.data.originalSource.label}</a>.</p>}
-        </div>
-      </header>
+        {frontmatter.data.originalSource && (
+          <p class="lede">
+            Originally published at{" "}
+            <a href={frontmatter.data.originalSource.url}>
+              {frontmatter.data.originalSource.label}
+            </a>
+            .
+          </p>
+        )}
+      </div>
+    </header>
 
-      <section class="layout content flow">
-        <slot />
-      </section>
-    </article>
+    <section class="layout content flow">
+      <slot />
+    </section>
+  </article>
 </BaseLayout>
 <style>
   .content {

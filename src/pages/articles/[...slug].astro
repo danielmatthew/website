@@ -6,15 +6,19 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Hero from "../../components/Hero.astro";
 
 interface Props {
-  entry: CollectionEntry<'articles'>;
-  prevPost: CollectionEntry<'articles'> | undefined;
-  nextPost: CollectionEntry<'articles'> | undefined;
+  entry: CollectionEntry<"articles">;
+  prevPost: CollectionEntry<"articles"> | undefined;
+  nextPost: CollectionEntry<"articles"> | undefined;
 }
 
 export async function getStaticPaths() {
-  const articles = (await getCollection("articles", ({ data }) => {
-    return data.published !== false;
-  })).sort((a, b) => b.data.publishedDate?.valueOf() - a.data.publishedDate?.valueOf());
+  const articles = (
+    await getCollection("articles", ({ data }) => {
+      return data.published !== false;
+    })
+  ).sort(
+    (a, b) => b.data.publishedDate?.valueOf() - a.data.publishedDate?.valueOf(),
+  );
 
   const numberOfPosts = articles.length;
 
@@ -31,8 +35,9 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
+
 <BaseLayout title={entry.data.title}>
-  <Hero title={entry.data.title}></Hero>
+  <Hero title={entry.data.title} />
   <article>
     <div class="layout content flow">
       <Content />

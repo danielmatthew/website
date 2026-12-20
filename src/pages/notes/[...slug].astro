@@ -32,7 +32,16 @@ export async function getStaticPaths() {
 }
 
 const { entry, prevPost, nextPost } = Astro.props;
-const { title, description, publishedDate, updatedDate, evergreen, category, tags, link } = entry.data;
+const {
+  title,
+  description,
+  publishedDate,
+  updatedDate,
+  evergreen,
+  category,
+  tags,
+  link,
+} = entry.data;
 
 const { Content } = await render(entry);
 ---
@@ -43,25 +52,24 @@ const { Content } = await render(entry);
       <div slot="header-extras">
         <div class="meta">
           <FormattedDate date={publishedDate} class="dt-published" />
-          {
-            evergreen && updatedDate && (
-              <>
-                · Last updated <FormattedDate date={updatedDate} class="dt-updated" />
-              </>
-            )
-          }
+          {evergreen && updatedDate && (
+            <>
+              · Last updated{" "}
+              <FormattedDate date={updatedDate} class="dt-updated" />
+            </>
+          )}
         </div>
         <PostTaxonomy category={category} tags={tags} />
       </div>
     </Hero>
     {!evergreen && <OutdatedNotice date={updatedDate ?? publishedDate} />}
-    {
-      link && (
-        <p class="post-link">
-          <a class="u-bookmark-of" href={link} rel="external">{link}</a>
-        </p>
-      )
-    }
+    {link && (
+      <p class="post-link">
+        <a class="u-bookmark-of" href={link} rel="external">
+          {link}
+        </a>
+      </p>
+    )}
     <section class="flow e-content">
       <Content />
     </section>
@@ -69,11 +77,26 @@ const { Content } = await render(entry);
       <data class="p-name" value={title}></data>
       <a class="u-url" href={`https://danmatthew.co.uk/notes/${entry.id}/`}></a>
       <div class="p-author h-card">
-        <a class="u-url p-name" href="https://danmatthew.co.uk">Dan Matthew</a>
+        <a class="u-url p-name" href="https://danmatthew.co.uk">
+          Dan Matthew
+        </a>
       </div>
-      <a class="u-syndication" href="https://brid.gy/publish/mastodon" rel="syndication"></a>
-      <a class="u-syndication" href="https://brid.gy/publish/bluesky" rel="syndication"></a>
+      <a
+        class="u-syndication"
+        href="https://brid.gy/publish/mastodon"
+        rel="syndication"
+      ></a>
+      <a
+        class="u-syndication"
+        href="https://brid.gy/publish/bluesky"
+        rel="syndication"
+      ></a>
     </footer>
   </article>
-  <Pagination prev={prevPost} next={nextPost} basePath="notes" label="Notes pagination" />
+  <Pagination
+    prev={prevPost}
+    next={nextPost}
+    basePath="notes"
+    label="Notes pagination"
+  />
 </BaseLayout>

@@ -34,18 +34,31 @@ jobs:
       - name: Wait for server
         run: npx wait-on http://localhost:4321 --timeout 30000
 
+      # The chromedriver bundled with @axe-core/cli rarely matches the runner's
+      # Chrome; install a matched Chrome for Testing + chromedriver pair.
+      - name: Install Chrome and matching ChromeDriver
+        run: |
+          npx --yes browser-driver-manager@2 install chrome
+          set -a; . ~/.browser-driver-manager/.env; set +a
+          echo "CHROME_TEST_PATH=$CHROME_TEST_PATH" >> "$GITHUB_ENV"
+          echo "CHROMEDRIVER_TEST_PATH=$CHROMEDRIVER_TEST_PATH" >> "$GITHUB_ENV"
+
+      # --save already writes JSON (the CLI has no --reporter option).
+      # feed.xml is not audited: Chrome renders XML in its own viewer, so axe
+      # would be testing that viewer rather than the site.
       - name: Run axe-core audit
         run: |
-          npx @axe-core/cli \
+          npx --yes @axe-core/cli@4.14.1 \
             http://localhost:4321/ \
             http://localhost:4321/about/ \
             http://localhost:4321/notes/ \
             http://localhost:4321/articles/ \
             http://localhost:4321/work/ \
             http://localhost:4321/resume/ \
-            http://localhost:4321/feed.xml \
+            --chrome-path "$CHROME_TEST_PATH" \
+            --chromedriver-path "$CHROMEDRIVER_TEST_PATH" \
+            --chrome-options="no-sandbox" \
             --exit \
-            --reporter json \
             --save axe-results.json
 
       - name: Upload axe results

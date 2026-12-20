@@ -12,10 +12,12 @@ export async function getStaticPaths() {
 const { tag } = Astro.params;
 const posts = await getPostsByTag(tag);
 ---
+
 <BaseLayout title={`Notes tagged #${tag}`}>
   <Hero title={`#${tag}`}>
     <p slot="header-extras">
-      {posts.length} {posts.length === 1 ? "note" : "notes"} · <a href="/notes/tags/">All tags</a>
+      {posts.length} {posts.length === 1 ? "note" : "notes"} ·{" "}
+      <a href="/notes/tags/">All tags</a>
     </p>
   </Hero>
   <PostList posts={posts} />

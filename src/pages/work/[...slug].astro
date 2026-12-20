@@ -42,15 +42,13 @@ const { Content, headings } = await render(entry);
           {entry.data.projectDate}
         </time>
       </div>
-      {
-        entry.data.tags && (
-          <ul class="roles" role="list">
-            {entry.data.tags.map((role: string) => (
-              <li class="badge">{role}</li>
-            ))}
-          </ul>
-        )
-      }
+      {entry.data.tags && (
+        <ul class="roles" role="list">
+          {entry.data.tags.map((role: string) => (
+            <li class="badge">{role}</li>
+          ))}
+        </ul>
+      )}
     </div>
   </Hero>
 
@@ -68,5 +66,10 @@ const { Content, headings } = await render(entry);
       </div>
     </section>
   </article>
-  <Pagination prev={prevPost} next={nextPost} basePath="work" label="Work pagination" />
+  <Pagination
+    prev={prevPost}
+    next={nextPost}
+    basePath="work"
+    label="Work pagination"
+  />
 </BaseLayout>
