@@ -21,10 +21,11 @@ Forget Spotify Wrapped: it’s time for How Many Times Was My Data Stolen This Y
 11. Eurail BV: Goodbye to my passport details
 12. Sainsbury’s
 13. Simba, courtesy of Yotpo
+14. Bird & Blend, courtesy of Yotpo
 
 \
 Who's next?
 
-* Updated December 17th to include Simba.\
-  Updated December 16th to include Trenitalia and Sainsburys.
-
+* December 22nd: Bird & Blend
+* December 17th: Simba.
+* December 16th: Trenitalia and Sainsburys.
