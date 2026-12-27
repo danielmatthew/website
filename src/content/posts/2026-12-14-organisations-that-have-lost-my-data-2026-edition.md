@@ -23,6 +23,8 @@ Forget Spotify Wrapped: it’s time for How Many Times Was My Data Stolen This Y
 13. Simba, courtesy of Yotpo
 14. Bird & Blend, courtesy of Yotpo
 15. Simplehuman (Yotpo. [Fucking Yotpo agai](https://www.theguardian.com/technology/2026/dec/22/yotpo-cyber-attack-email-notice-online-shopping)n. Just fuck off giving my information to companies like this. )
+16. HelloFresh. Pretty sure I've not used them since 2019 – why do they still have my information?  
+17. Ozone Coffee, thanks to… guess who? Yotpo, of course! 
 
 \
 Who's next?
