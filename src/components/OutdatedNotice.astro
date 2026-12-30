@@ -13,7 +13,7 @@ const years = Math.floor((Date.now() - date.valueOf()) / MS_PER_YEAR);
 ---
 
 {years >= OUTDATED_AFTER_YEARS && (
-  <aside class="outdated-notice" aria-label="Post age">
+  <aside class="callout" aria-label="Post age">
     <p>
       <strong>Heads up:</strong> this post is over {years} years old, so some of
       its content may be out of date.
@@ -22,8 +22,7 @@ const years = Math.floor((Date.now() - date.valueOf()) / MS_PER_YEAR);
 )}
 
 <style>
-  .outdated-notice {
-    border-inline-start: 0.25rem solid currentColor;
-    padding-inline-start: var(--space-s);
+  .callout {
+    margin-block-end: 24px;
   }
 </style>

@@ -48,15 +48,16 @@ function notePermalinks() {
 }
 
 // Both GitHub themes render comments below WCAG AA (4.5:1) on their
-// backgrounds, so swap in darker/lighter greys from the same palettes
-function accessibleComments() {
-  const swaps = { '#6E7781': '#57606A', '#768390': '#8B949E' };
+// backgrounds, and the light theme's purple fails on the tinted code blocks
+// in notes, so swap in darker/lighter shades from the same palettes
+function accessibleColours() {
+  const swaps = { '#6E7781': '#57606A', '#768390': '#8B949E', '#8250DF': '#6639BA' };
   return {
-    name: 'accessible-comments',
+    name: 'accessible-colours',
     span(node) {
       const style = node.properties.style;
       if (typeof style !== 'string') return;
-      node.properties.style = style.replace(/#(6E7781|768390)\b/gi, (m) => swaps[m.toUpperCase()]);
+      node.properties.style = style.replace(/#(6E7781|768390|8250DF)\b/gi, (m) => swaps[m.toUpperCase()]);
     },
   };
 }
@@ -72,7 +73,7 @@ export default defineConfig({
       // color-scheme (and the user's theme setting) through light-dark()
       defaultColor: false,
       wrap: false,
-      transformers: [accessibleComments()],
+      transformers: [accessibleColours()],
     },
   },
   integrations: [
@@ -93,6 +94,25 @@ export default defineConfig({
       name: 'Atkinson Hyperlegible',
       cssVariable: '--font-atkinson',
       weights: [400, 700],
+      display: 'swap',
+    },
+    // Home, notes and projects. Instrument Serif has a single weight, so never request bold
+    {
+      provider: fontProviders.bunny(),
+      name: 'Instrument Serif',
+      cssVariable: '--font-instrument-serif',
+      weights: [400],
+      styles: ['normal', 'italic'],
+      fallbacks: ['Georgia', 'serif'],
+      display: 'swap',
+    },
+    {
+      provider: fontProviders.bunny(),
+      name: 'Instrument Sans',
+      cssVariable: '--font-instrument-sans',
+      weights: [400, 600, 700],
+      styles: ['normal', 'italic'],
+      fallbacks: ['system-ui', 'sans-serif'],
       display: 'swap',
     },
   ],

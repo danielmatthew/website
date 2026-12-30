@@ -6,7 +6,7 @@ tags:
   - scope
 publishedDate: 2013-05-23
 ---
-### Function declaration
+## Function declaration
 A function declaration is written like so:
 ```js
 function example() {}
@@ -15,7 +15,7 @@ function example() {}
 A declared function is evaluated at parse-time - when the browser's Javascript engine gives it the once-over to see what it contains - and thus are loaded before any code is executed.
 In practical terms, this function can now be called at anytime: perhaps in code that is defined before the function. This is due to the idea of hoisting: a facet of the language that allows variables to be 'hoisted' to the top of the scope in which it is defined, regardless of where it's placed. As it happens, a variable is created with the same name as the function.
 
-### Function expression
+## Function expression
 A function expression looks like this:
 ```js
 var example = function() {}
@@ -24,7 +24,7 @@ This kind of function is evaluated at run-time and means that `example()` can't 
 
 In reality, they're incredibly similar functionality wise. Just make sure you're aware of how the Javascript interpreter is going to load them.
 
-### Function constructor
+## Function constructor
 This is a concept that was new to me before writing this - so perhaps the self-documentation idea does have merits!
 It is possible to write:
 ```js

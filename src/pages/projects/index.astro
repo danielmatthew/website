@@ -1,0 +1,103 @@
+---
+import { getPublishedWork } from "../../lib/collections";
+import { PROJECT_GROUPS, projects } from "../../lib/projects";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import ProjectCard from "../../components/site/ProjectCard.astro";
+import Squiggle from "../../components/site/Squiggle.astro";
+
+const cards = projects.map(({ slug, ...project }) => ({
+  ...project,
+  href: `/projects/${slug}/`,
+}));
+
+const caseStudies = (await getPublishedWork()).map(({ id, data }) => ({
+  group: "case-studies",
+  type: `Talis, ${data.projectDate}`,
+  title: data.title,
+  description: data.description,
+  href: `/projects/${id}/`,
+}));
+
+const groups = PROJECT_GROUPS.toSpliced(-1, 0, {
+  id: "case-studies",
+  title: "Case studies",
+  intro: "Longer write-ups of design and research work.",
+});
+---
+
+<SiteLayout title="Projects">
+  <div class="intro">
+    <h1>Projects</h1>
+    <Squiggle />
+    <!-- TODO: placeholder intro -->
+    <p>
+      [One or two lines on what you build and why: tools that make accessible
+      work the easy path for designers and developers.]
+    </p>
+  </div>
+
+  {groups.map(({ id, title, intro }) => (
+    <section id={id} aria-labelledby={`${id}-heading`}>
+      <Squiggle />
+      <h2 id={`${id}-heading`}>{title}</h2>
+      <p>{intro}</p>
+      <ul role="list">
+        {[...cards, ...caseStudies]
+          .filter(({ group }) => group === id)
+          .map((card) => (
+            <ProjectCard {...card} />
+          ))}
+      </ul>
+    </section>
+  ))}
+</SiteLayout>
+
+<style>
+  .intro {
+    padding-block-start: 48px;
+  }
+
+  .intro p {
+    margin-block-start: 22px;
+    font-size: var(--text-intro);
+    line-height: var(--leading-intro);
+  }
+
+  section {
+    margin-block-start: var(--section-gap);
+  }
+
+  h2 {
+    margin-block-start: 14px;
+  }
+
+  section > p {
+    margin-block: 8px 20px;
+    color: var(--body-muted);
+    font-size: var(--text-s);
+  }
+
+  ul {
+    display: grid;
+    gap: 14px;
+  }
+
+  #building {
+    margin-block-end: 64px;
+    padding: 28px 24px 22px;
+    border-radius: 28px;
+    background: var(--tint-deep);
+  }
+
+  #building > p {
+    color: var(--caption);
+  }
+
+  /* Keep the cards readable where the panel's padding costs the most */
+  @media (max-width: 26rem) {
+    #building {
+      margin-inline: -8px;
+      padding-inline: 12px;
+    }
+  }
+</style>

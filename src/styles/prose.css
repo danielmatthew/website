@@ -1,0 +1,187 @@
+/* Markdown content in a note. Unlayered and scoped to .prose. */
+.prose {
+  line-height: var(--leading-prose);
+  overflow-wrap: break-word;
+
+  & > * {
+    margin-block: 0 20px;
+  }
+
+  & > :last-child {
+    margin-block-end: 0;
+  }
+
+  /* The opening paragraph, or the ones a note marks itself */
+  & > p:first-child:not(.message),
+  & > .lead {
+    font-size: var(--text-lead);
+    line-height: var(--leading-intro);
+  }
+
+  & > :is(h2, h3, h4):not(:first-child) {
+    margin-block-start: 40px;
+  }
+
+  & > :is(h2, h3, h4) {
+    margin-block-end: 14px;
+  }
+
+  & h2 {
+    font-size: calc(2.125rem * var(--display-scale));
+  }
+
+  & h3 {
+    font-size: calc(1.625rem * var(--display-scale));
+    line-height: 1.2;
+  }
+
+  & h4 {
+    font-family: var(--sans);
+    font-size: var(--text-body);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  & :is(ul, ol) {
+    padding-inline-start: 24px;
+  }
+
+  & li {
+    margin-block-end: 6px;
+  }
+
+  & li > :is(ul, ol) {
+    margin-block-start: 6px;
+  }
+
+  & code {
+    padding: 0.1em 0.35em;
+    border-radius: 6px;
+    background: var(--tint);
+    font-family: var(--mono);
+    font-size: 0.875em;
+  }
+
+  & pre {
+    margin-block-end: 24px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    border-radius: 16px;
+    background: var(--tint);
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+  }
+
+  /* Language label. Sticky, so it stays put while long lines scroll */
+  & pre[data-language]:not([data-language="plaintext"])::before {
+    content: attr(data-language);
+    display: block;
+    position: sticky;
+    inset-inline-start: 0;
+    margin-block: -6px 4px;
+    color: var(--muted);
+    font: 600 0.75rem/1.4 var(--sans);
+    letter-spacing: 0.06em;
+    text-align: end;
+    text-transform: uppercase;
+  }
+
+  & pre code {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
+
+  /* Shiki emits both themes as variables (defaultColor: false) */
+  & .astro-code,
+  & .astro-code span {
+    color: light-dark(var(--shiki-light), var(--shiki-dark));
+  }
+
+  & :is(img, video, iframe) {
+    display: block;
+    max-width: 100%;
+    border-radius: 20px;
+  }
+
+  & :is(img, video) {
+    height: auto;
+  }
+
+  & iframe {
+    width: 100%;
+    border: 0;
+    background: var(--tint);
+  }
+
+  & :is(figure, p:has(> img:only-child)) {
+    margin-block-end: 28px;
+  }
+
+  & figcaption {
+    margin-block-start: 10px;
+    color: var(--body-muted);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+  }
+
+  & blockquote {
+    margin-block: 36px;
+    padding: 24px 28px;
+    border-radius: var(--radius-card);
+    background: var(--tint);
+    font-family: var(--serif);
+    font-size: calc(1.625rem * var(--display-scale));
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  /* no-inline: the CSP blocks data: images */
+  & blockquote::before {
+    content: url("../images/squiggle.svg?no-inline");
+    display: block;
+    height: 12px;
+    margin-block-end: 14px;
+    line-height: 0;
+  }
+
+  & blockquote > * + * {
+    margin-block-start: 14px;
+  }
+
+  & .message {
+    padding: 16px 20px;
+    border-radius: 20px;
+    background: var(--tint);
+    font-size: var(--text-s);
+    line-height: var(--leading);
+  }
+
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-s);
+    line-height: var(--leading);
+  }
+
+  & caption {
+    margin-block-end: 8px;
+    color: var(--body-muted);
+    text-align: start;
+  }
+
+  & :is(th, td) {
+    padding: 10px 12px 10px 0;
+    border-block-end: 2px dotted var(--dotted);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere; /* long code fits small screens */
+  }
+
+  & hr {
+    margin-block: 40px;
+    border: 0;
+    border-block-start: 2px dotted var(--dotted);
+  }
+}

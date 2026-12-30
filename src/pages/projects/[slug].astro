@@ -1,0 +1,274 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import { getPublishedWork } from "../../lib/collections";
+import { projects, type Project } from "../../lib/projects";
+import "../../styles/prose.css";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import NextCards from "../../components/site/NextCards.astro";
+import Squiggle from "../../components/site/Squiggle.astro";
+
+interface Props {
+  /** Exactly one of these: a project, or a case study from the work collection */
+  project?: Project;
+  study?: CollectionEntry<"work">;
+  next: { slug: string; title: string };
+}
+
+export async function getStaticPaths() {
+  const pages = [
+    ...projects.map((project) => ({
+      slug: project.slug,
+      title: project.title,
+      project,
+    })),
+    ...(await getPublishedWork()).map((study) => ({
+      slug: study.id,
+      title: study.data.title,
+      study,
+    })),
+  ];
+  return pages.map((page, i) => ({
+    params: { slug: page.slug },
+    props: { ...page, next: pages[(i + 1) % pages.length] },
+  }));
+}
+
+const { project, study, next } = Astro.props;
+const title = project?.title ?? study!.data.title;
+const { Content } = study ? await render(study) : {};
+
+// TODO: placeholder content, the same on every project until it is written
+const placeholderFacts = [
+  ["Role", "[Your role]"],
+  ["Year", "[Year]"],
+  ["Built with", "[Stack]"],
+  ["Status", "[Status and what is next]"],
+];
+const decisions = [1, 2, 3].map((n) => ({
+  title: `[Decision ${n}]`,
+  text: "[What you chose, and who it helps.]",
+}));
+
+const facts = study
+  ? [
+      ["Client", "Talis"],
+      ["Date", study.data.projectDate],
+      ["What I did", study.data.tags.join(", ")],
+    ]
+  : placeholderFacts;
+---
+
+<SiteLayout title={title} description={study?.data.description.trim()}>
+  <article>
+    <p class="back">
+      <a href="/projects/" class="standalone-link">
+        ← All projects
+      </a>
+    </p>
+    <p class="type">
+      <span>{project?.type ?? "Case study"}</span>
+      {project && <span class="chip">{project.status}</span>}
+    </p>
+    <h1>{title}</h1>
+    <Squiggle />
+    {study ? (
+      <p class="lead">{study.data.description}</p>
+    ) : (
+      <>
+        <p class="lead">
+          [Summary: what it does, who it is for, and why it exists, in two
+          sentences.]
+        </p>
+        <ul role="list" class="links">
+          {["Install", "Source on GitHub", "Docs"].map((label) => (
+            <li>
+              <a class="pill" href={Astro.url.pathname}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div class="shot">Screenshot or short demo</div>
+      </>
+    )}
+    <dl>
+      {facts.map(([term, detail]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))}
+    </dl>
+    {Content ? (
+      <div class="prose study">
+        <Content />
+      </div>
+    ) : (
+      <>
+        <section aria-labelledby="what">
+          <h2 id="what">What it does</h2>
+          <p>
+            [Two short paragraphs on the problem and how the project solves it.]
+          </p>
+        </section>
+
+        <section aria-labelledby="decisions">
+          <Squiggle />
+          <h2 id="decisions">Accessibility decisions</h2>
+          <ul role="list" class="decisions">
+            {decisions.map(({ title, text }) => (
+              <li>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How it works</h2>
+          <p>
+            [A short technical overview: architecture, tools, and anything that
+            was hard.]
+          </p>
+        </section>
+
+        <section aria-labelledby="learned">
+          <h2 id="learned">What I learned</h2>
+          <p>[Lessons, trade-offs, and what you would do differently.]</p>
+        </section>
+      </>
+    )}
+  </article>
+
+  <NextCards
+    label="More projects"
+    cards={[
+      {
+        label: "Next project",
+        href: `/projects/${next.slug}/`,
+        title: next.title,
+      },
+    ]}
+  />
+</SiteLayout>
+
+<style>
+  article {
+    padding-block-start: 48px;
+  }
+
+  .type {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-block-end: 12px;
+    color: var(--muted);
+    font-size: var(--text-2xs);
+  }
+
+  h1 {
+    overflow-wrap: break-word;
+  }
+
+  .lead {
+    margin-block-start: 22px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block-start: 24px;
+  }
+
+  .shot {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    margin-block-start: 36px;
+    border-radius: var(--radius-card);
+    background: var(--tint);
+    color: var(--muted);
+    font-size: var(--text-xs);
+  }
+
+  /* Two columns, or one where the text is large and the screen small */
+  dl {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(max(7.5rem, (100% - 24px) / 2), 1fr)
+    );
+    column-gap: 24px;
+    margin-block-start: 36px;
+  }
+
+  dl div {
+    padding-block: 14px;
+    border-block-start: 2px dotted var(--dotted);
+  }
+
+  /* An odd one out takes the whole row */
+  dl div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: var(--text-2xs);
+  }
+
+  dd {
+    margin-block-start: 2px;
+    overflow-wrap: break-word;
+  }
+
+  .study {
+    margin-block-start: 48px;
+  }
+
+  section {
+    margin-block-start: 40px;
+  }
+
+  dl + section {
+    margin-block-start: 48px;
+  }
+
+  h2 {
+    margin-block-end: 14px;
+  }
+
+  :global(svg) + h2 {
+    margin-block: 14px 16px;
+  }
+
+  section > p {
+    line-height: var(--leading-prose);
+  }
+
+  .decisions {
+    display: grid;
+    gap: 14px;
+  }
+
+  .decisions li {
+    padding: 18px 22px;
+    border-radius: var(--radius-card);
+    background: var(--tint);
+  }
+
+  .decisions h3 {
+    font-size: calc(1.625rem * var(--display-scale));
+    line-height: 1.2;
+  }
+
+  .decisions p {
+    margin-block-start: 6px;
+    color: var(--body-muted);
+    font-size: var(--text-s);
+  }
+</style>

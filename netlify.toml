@@ -18,14 +18,20 @@
       default-src 'self';
       img-src 'self' res.cloudinary.com;
       script-src 'self' 'unsafe-inline';
-      style-src 'self' 'unsafe-inline';
-      font-src 'self';
-      frame-src miro.com figma.com *.figma.com"""
+      style-src 'self' 'unsafe-inline' https://fonts.bunny.net;
+      font-src 'self' https://fonts.bunny.net;
+      frame-src miro.com figma.com *.figma.com stackblitz.com"""
 
 [[headers]]
   for = "/admin*"
   [headers.values]
     Content-Security-Policy = "default-src 'self' 'unsafe-inline' 'unsafe-eval' *"
+
+# Case studies moved from /work/ to /projects/
+[[redirects]]
+  from = "/work/*"
+  to = "/projects/:splat"
+  status = 301
 
 [[redirects]]
   from = "/:year/:month/:date/:slug"

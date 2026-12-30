@@ -1,0 +1,439 @@
+/* Soft, narrow design, loaded by SiteLayout.astro. Pages on BaseLayout.astro
+   still use barebones.css. */
+:root {
+  color-scheme: light dark;
+
+  /* Theme setting: the <meta name="color-scheme"> is "light dark" (follow
+     the device), or whichever one was chosen */
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  /* Colour */
+  --ground: light-dark(#fcfbf8, #1a1815);
+  --ink: light-dark(#1a1a1a, #f3efe8);
+  --muted: light-dark(#5c5c5c, #b5aea3);
+  --body-muted: light-dark(#4a4a4a, #cbc4b9);
+  --caption: light-dark(#3d3d3d, #d8d1c6);
+  --tint: light-dark(#f1eee9, #28241f);
+  --tint-deep: light-dark(#ebe6de, #322d27);
+  --dotted: light-dark(#d6cfc4, #514a40);
+  --orange: #fd7b2b; /* decoration and fills only, never text */
+  --on-orange: #1a1a1a; /* text on an orange fill, in both themes */
+  --orange-text: light-dark(#a84300, #ffb081);
+  --chip-bg: light-dark(#fff0e6, #3b2516);
+  --chip-border: light-dark(#fcd2b3, #74452a);
+  --chip-text: light-dark(#8a3700, #ffc6a3);
+  --panel-border: light-dark(#e8e4dc, #514a40);
+  --grain: light-dark(#000, #fff);
+
+  /* Polaroids are paper, so they stay light, just dimmed, in the dark theme */
+  --polaroid-bg: light-dark(#fff, #e6e0d5);
+  --polaroid-border: light-dark(#e8e4dc, #e6e0d5);
+  --polaroid-caption: light-dark(#3d3d3d, #2e2b27);
+
+  /* Type */
+  --serif: var(--font-instrument-serif);
+  --sans: var(--font-instrument-sans);
+
+  /* Applied to everything set in --serif */
+  --display-scale: 1;
+  --display-weight: 400;
+
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-h1: calc(3.625rem * var(--display-scale));
+  --text-h2: calc(2.25rem * var(--display-scale));
+  --text-h3: calc(1.75rem * var(--display-scale));
+  --text-name: calc(1.875rem * var(--display-scale));
+  --text-lead: 1.3125rem;
+  --text-intro: 1.1875rem;
+  --text-body: 1.125rem;
+  --text-s: 1rem;
+  --text-xs: 0.9375rem;
+  --text-2xs: 0.875rem;
+
+  --leading: 1.6;
+  --leading-prose: 1.7;
+  --leading-intro: 1.55;
+
+  /* Layout */
+  --column: 37.5rem;
+  --gutter: 1.25rem;
+  --section-gap: 3.5rem;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --shadow-panel: 0 12px 32px light-dark(rgb(60 45 20 / 0.2), rgb(0 0 0 / 0.6));
+  --shadow-polaroid: 0 8px 20px
+    light-dark(rgb(60 45 20 / 0.18), rgb(0 0 0 / 0.45));
+
+  /* The text size setting scales every rem, on top of the browser's own size */
+  font-size: calc(var(--font-scale, 1) * 100%);
+
+  /* Saved display settings, applied by the inline script in SiteHead.astro.
+     The 150 size can only be chosen in the older dialog
+     (SettingsDialog.astro), but still applies here. */
+  &[data-size="112"] {
+    --font-scale: 1.125;
+  }
+  &[data-size="125"] {
+    --font-scale: 1.25;
+  }
+  &[data-size="150"] {
+    --font-scale: 1.5;
+  }
+
+  &[data-font="atkinson"] {
+    --sans: var(--font-atkinson), sans-serif;
+  }
+  &[data-font="system"] {
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  /* A reading font replaces the serif too. These are much wider and have a
+     bold, so headings are set smaller and heavier. */
+  &:is([data-font="atkinson"], [data-font="system"]) {
+    --serif: var(--sans);
+    --display-scale: 0.76;
+    --display-weight: 700;
+  }
+
+  &[data-lines="relaxed"] {
+    --leading: 1.8;
+    --leading-prose: 1.9;
+    --leading-intro: 1.8;
+  }
+
+  &[data-contrast="more"] {
+    --ground: light-dark(#fff, #000);
+    --ink: light-dark(#000, #fff);
+    --muted: light-dark(#000, #fff);
+    --body-muted: light-dark(#000, #fff);
+    --caption: light-dark(#000, #fff);
+    --dotted: light-dark(#000, #fff);
+    --chip-border: light-dark(#000, #fff);
+    --chip-text: light-dark(#000, #fff);
+    --panel-border: light-dark(#000, #fff);
+    --polaroid-border: #000;
+    --polaroid-caption: #000;
+    --orange-text: light-dark(#7a3100, #ffd0b3);
+    --underline: 2px;
+  }
+
+  @media (prefers-contrast: more) {
+    --ground: light-dark(#fff, #000);
+    --ink: light-dark(#000, #fff);
+    --muted: light-dark(#000, #fff);
+    --body-muted: light-dark(#000, #fff);
+    --caption: light-dark(#000, #fff);
+    --dotted: light-dark(#000, #fff);
+    --chip-border: light-dark(#000, #fff);
+    --chip-text: light-dark(#000, #fff);
+    --panel-border: light-dark(#000, #fff);
+    --polaroid-border: #000;
+    --polaroid-caption: #000;
+    --orange-text: light-dark(#7a3100, #ffd0b3);
+    --underline: 2px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+pre,
+blockquote,
+figure {
+  margin: 0;
+}
+
+ul[role="list"] {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+svg {
+  display: block;
+  flex: none;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--text-body);
+  font-synthesis: none;
+  line-height: var(--leading);
+}
+
+/* Film grain. A pre-rendered tile used as a mask, so it can be dark specks
+   or light ones and needs neither an SVG filter nor a blend mode. Keep it above Vite's 4 KB inlining limit:
+   the CSP blocks data: images. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: var(--grain);
+  mask: url("../images/grain.png") 0 0 / 200px;
+  pointer-events: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: var(--display-weight);
+  text-wrap: balance;
+}
+
+h1 {
+  /* The vw cap only bites on phones narrower than about 341px */
+  font-size: min(var(--text-h1), 17vw * var(--display-scale));
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-wrap: wrap;
+}
+
+h1 + svg {
+  margin-block-start: 14px;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: 1.15;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-thickness: var(--underline, auto);
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--orange-text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: clip; /* contour texture and polaroids bleed off small screens */
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.column {
+  width: 100%;
+  max-width: var(--column);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: -9999px;
+  z-index: 10;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.skip-link:focus {
+  left: 16px;
+  color: var(--ground);
+}
+
+/* Pads a standalone text link to a 44px target without moving its neighbours */
+.standalone-link {
+  display: inline-block;
+  margin-block: -0.625rem;
+  padding-block: 0.625rem;
+  font-weight: 700;
+}
+
+/* A link in a display size: 44px target, without moving the text around it */
+.title-link {
+  display: inline-block;
+  --pad: max(6px, (44px - 1lh) / 2);
+  margin-block: calc(-1 * var(--pad));
+  padding-block: var(--pad);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: var(--leading-intro);
+}
+
+.back {
+  margin-block-end: 28px;
+  font-size: var(--text-xs);
+
+  & .standalone-link {
+    font-weight: 600;
+  }
+}
+
+/* Outlined link or button */
+.pill {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--orange-text);
+    background: var(--chip-bg);
+    color: var(--orange-text);
+  }
+}
+
+/* Status */
+.chip {
+  display: inline-block;
+  padding: 2px 12px;
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-pill);
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  font-size: var(--text-2xs);
+  line-height: 1.6;
+}
+
+/* Topic of a note */
+.topic {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--tint);
+  color: var(--caption);
+  font-size: var(--text-2xs);
+  line-height: 1.6;
+}
+
+.filter-chip {
+  display: block;
+  min-width: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--tint);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--chip-bg);
+    color: var(--ink);
+  }
+
+  &[aria-current] {
+    background: var(--orange);
+    color: var(--on-orange);
+    font-weight: 600;
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid;
+
+    &[aria-current] {
+      border-width: 3px;
+    }
+  }
+}
+
+.callout {
+  padding: 16px 20px;
+  border: 1px solid var(--chip-border);
+  border-radius: 20px;
+  background: var(--chip-bg);
+  font-size: var(--text-s);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-block: 14px 20px;
+}
+
+.section-header .standalone-link {
+  font-size: var(--text-xs);
+}
+
+:root[data-contrast="more"] .contours {
+  display: none;
+}
+
+:root[data-contrast="more"] body::after {
+  content: none;
+}
+
+@media (prefers-contrast: more), (forced-colors: active), print {
+  .contours {
+    display: none;
+  }
+  body::after {
+    content: none;
+  }
+}
+
+/* Dark-theme text would vanish on white paper */
+@media print {
+  :root:root:root {
+    color-scheme: light;
+  }
+}
+
+/* Cross-document transitions only run when both pages opt in */
+@view-transition {
+  navigation: auto;
+}

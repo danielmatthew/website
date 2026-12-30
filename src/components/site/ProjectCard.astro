@@ -1,0 +1,97 @@
+---
+interface Props {
+  type: string;
+  status?: string;
+  title: string;
+  description: string;
+  href: string;
+  links?: { label: string; href?: string }[];
+}
+
+const { type, status, title, description, href, links = [] } = Astro.props;
+---
+
+<li>
+  <div class="top">
+    <span class="type">{type}</span>
+    {status && <span class="chip">{status}</span>}
+  </div>
+  <h3>
+    <a href={href} class="title-link">
+      {title}
+    </a>
+  </h3>
+  <p>{description}</p>
+  {links.length > 0 && (
+    <ul role="list">
+      {links.map((link) => (
+        <li>
+          <a href={link.href ?? href}>
+            {link.label}
+            <span class="visually-hidden">: {title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</li>
+
+<style>
+  li {
+    padding: 20px 24px;
+    border-radius: var(--radius-card);
+    background: var(--tint);
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--text-2xs);
+  }
+
+  .type {
+    color: var(--muted);
+  }
+
+  h3 {
+    margin-block-start: 8px;
+    font-size: var(--text-h3);
+    line-height: 1.2;
+  }
+
+  p {
+    margin-block-start: 6px;
+    color: var(--body-muted);
+    font-size: var(--text-s);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    margin-block: 2px -10px;
+    font-size: var(--text-xs);
+  }
+
+  ul li {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+  }
+
+  ul li + li::before {
+    content: "·" / "";
+    margin-inline: 0.5em;
+  }
+
+  ul a {
+    display: block;
+    position: relative;
+    min-width: 44px;
+    padding-block: 0.625rem;
+    font-weight: 600;
+  }
+</style>

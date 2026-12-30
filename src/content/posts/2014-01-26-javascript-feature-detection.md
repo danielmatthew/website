@@ -54,7 +54,7 @@ if (Modernizr.fontface) {
 ```
 
 
-### References
+## References
 - [http://diveintohtml5.info/detect.html](http://diveintohtml5.info/detect.html)
 - [http://www.quirksmode.org/js/support.html](http://www.quirksmode.org/js/support.html)
 - [http://jibbering.com/faq/notes/detect-browser/](http://www.quirksmode.org/js/support.html)

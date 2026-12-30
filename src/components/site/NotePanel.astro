@@ -1,0 +1,38 @@
+---
+/** Tinted panel at the end of a list, pointing somewhere else. */
+interface Props {
+  title: string;
+  text: string;
+  href: string;
+  link: string;
+}
+
+const { title, text, href, link } = Astro.props;
+---
+
+<section aria-labelledby="panel-heading">
+  <h2 id="panel-heading">{title}</h2>
+  <p>{text}</p>
+  <a class="pill" href={href}>
+    {link}
+  </a>
+</section>
+
+<style>
+  section {
+    padding: 24px;
+    border-radius: var(--radius-card);
+    background: var(--tint);
+  }
+
+  h2 {
+    font-size: var(--text-h3);
+    line-height: 1.2;
+  }
+
+  p {
+    margin-block: 6px 14px;
+    color: var(--body-muted);
+    font-size: var(--text-s);
+  }
+</style>

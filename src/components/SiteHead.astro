@@ -1,0 +1,97 @@
+---
+/** <head> contents shared by every layout. Fonts go in the slot. */
+interface Props {
+  title?: string | undefined;
+  description?: string | undefined;
+}
+
+const { title, description } = Astro.props;
+
+const siteTitle = "Dan Matthew — accessibility and design systems consultant";
+const pageTitle = title ? `${title} | Dan Matthew` : siteTitle;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<!-- Apply saved display settings before first paint. Keep this tiny; the
+     settings dialog (SettingsDialog.astro) and panel (SettingsPanel.astro)
+     own reading and writing them. -->
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    let s = {};
+    try {
+      s = JSON.parse(localStorage.getItem("site-settings")) || {};
+    } catch {
+      // Unreadable or malformed settings: fall back to defaults
+    }
+    if (s.theme === "light" || s.theme === "dark") {
+      document.querySelector('meta[name="color-scheme"]').content = s.theme;
+    }
+    if (s.font) root.dataset.font = s.font;
+    if (s.size) root.dataset.size = s.size;
+    if (s.contrast) root.dataset.contrast = "more";
+    if (s.lines) root.dataset.lines = s.lines;
+    // Unset follows the device; false means motion is wanted regardless
+    if (s.motion) root.dataset.motion = "reduce";
+    else if (s.motion === false) root.dataset.motion = "allow";
+
+    // CSS can't turn @view-transition off from an attribute, so skip it here
+    addEventListener("pagereveal", (e) => {
+      if (
+        e.viewTransition &&
+        (root.dataset.motion === "reduce" ||
+          (root.dataset.motion !== "allow" &&
+            matchMedia("(prefers-reduced-motion: reduce)").matches))
+      ) {
+        e.viewTransition.skipTransition();
+      }
+    });
+  })();
+</script>
+<title>{pageTitle}</title>
+
+{description && <meta name="description" content={description} />}
+<link rel="canonical" href={canonicalURL} />
+
+<meta property="og:title" content={pageTitle} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Dan Matthew" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={pageTitle} />
+{description && <meta name="twitter:description" content={description} />}
+
+<slot />
+
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#fd7b2b" />
+<meta name="msapplication-TileColor" content="#fd7b2b" />
+<meta name="theme-color" content="hsl(0, 0%, 99%)" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title="Dan Matthew"
+  href="/feed.xml"
+/>
+<link
+  rel="alternate"
+  type="application/feed+json"
+  title="Dan Matthew"
+  href="/feed.json"
+/>
+<link
+  rel="webmention"
+  href="https://webmention.io/danmatthew.co.uk/webmention"
+/>
+<link rel="me" href="https://front-end.social/@danielm" />
+<link rel="me" href="https://bsky.app/profile/danmatthew.co.uk" />

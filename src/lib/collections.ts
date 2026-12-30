@@ -60,6 +60,10 @@ export async function getPublishedArticles(): Promise<
   );
 }
 
+// Case studies, shown under /projects/
 export async function getPublishedWork(): Promise<CollectionEntry<"work">[]> {
-  return getCollection("work", ({ data }) => data.draft !== true);
+  const work = await getCollection("work", ({ data }) => data.draft !== true);
+  return work.sort(
+    (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
+  );
 }

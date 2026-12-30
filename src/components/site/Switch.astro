@@ -1,0 +1,54 @@
+---
+/** An on/off setting. The slot is its line of help. */
+interface Props {
+  label: string;
+  name: string;
+}
+
+const { label, name } = Astro.props;
+const id = `settings-${name}`;
+---
+
+<div>
+  <input
+    type="checkbox"
+    role="switch"
+    id={id}
+    name={name}
+    aria-describedby={`${id}-hint`}
+  />
+  <label for={id}>{label}</label>
+  <p id={`${id}-hint`}>
+    <slot />
+  </p>
+</div>
+
+<style>
+  div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+  }
+
+  input {
+    grid-row: span 2;
+    width: 24px;
+    height: 24px;
+    /* Centred on the first line of its label */
+    margin: calc(0.4375rem + 0.5lh - 12px) 0 0;
+    accent-color: var(--orange-text);
+    cursor: pointer;
+  }
+
+  label {
+    min-height: 44px;
+    padding-block: 0.4375rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  p {
+    color: var(--body-muted);
+    font-size: var(--text-xs);
+  }
+</style>

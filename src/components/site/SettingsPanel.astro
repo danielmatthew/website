@@ -1,0 +1,281 @@
+---
+/**
+ * Display settings: theme, text size, line spacing, reading font, more
+ * contrast, reduce motion.
+ * A non-modal panel, opened by #settings-button in SiteHeader.astro.
+ *
+ * Shares localStorage "site-settings" with SettingsDialog.astro on the older
+ * pages, storing only values that differ from the defaults. The inline script
+ * in SiteHead.astro applies them before first paint.
+ */
+import Segments from "./Segments.astro";
+import Switch from "./Switch.astro";
+---
+
+<section
+  id="settings-panel"
+  class="settings"
+  aria-labelledby="settings-title"
+  hidden
+>
+  <div class="title">
+    <h2 id="settings-title" tabindex="-1">
+      Display settings
+    </h2>
+    <button type="button" class="pill" data-close>
+      Close
+    </button>
+  </div>
+
+  <form>
+    <Segments
+      legend="Theme"
+      name="theme"
+      options={[
+        ["", "System"],
+        ["light", "Light"],
+        ["dark", "Dark"],
+      ]}
+    />
+    <Segments
+      legend="Text size"
+      name="size"
+      options={[
+        ["", "Default"],
+        ["112", "Large"],
+        ["125", "Larger"],
+      ]}
+    />
+    <Segments
+      legend="Line spacing"
+      name="lines"
+      options={[
+        ["", "Default"],
+        ["relaxed", "Relaxed"],
+      ]}
+    />
+    <Segments
+      legend="Reading font"
+      name="font"
+      options={[
+        ["", "Default"],
+        ["atkinson", "Atkinson Hyperlegible"],
+        ["system", "System font"],
+      ]}
+    />
+    <Switch label="More contrast" name="contrast">
+      Black and white text, thicker underlines, and no background texture.
+      <span class="if-device-contrast">
+        Your device already asks for more contrast, so it stays on either way.
+      </span>
+    </Switch>
+    <Switch label="Reduce motion" name="motion">
+      Stops the photo stack and other movement. Follows your device setting
+      until you change it.
+    </Switch>
+  </form>
+
+  <div class="other" data-other hidden>
+    <p>You have a larger text size saved from another page on this site.</p>
+    <button type="button" class="pill" data-reset>
+      Reset to defaults
+    </button>
+  </div>
+
+  <p class="note">Saved on this device only.</p>
+</section>
+
+<style>
+  .settings {
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: 4; /* above the polaroids, below the grain */
+    max-width: 440px;
+    margin-inline: auto;
+    padding: 24px;
+    border: 1px solid var(--panel-border);
+    border-radius: 24px;
+    background: var(--ground);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-end: 20px;
+  }
+
+  h2 {
+    font-size: var(--text-name);
+  }
+
+  button {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: var(--text-xs);
+  }
+
+  form {
+    display: grid;
+    gap: 20px;
+  }
+
+  .other p {
+    color: var(--body-muted);
+    font-size: var(--text-xs);
+  }
+
+  .other {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    margin-block-start: 20px;
+  }
+
+  .if-device-contrast {
+    display: none;
+  }
+
+  @media (prefers-contrast: more) {
+    .if-device-contrast {
+      display: inline;
+    }
+  }
+
+  .note {
+    margin-block-start: 20px;
+    color: var(--body-muted);
+    font-size: var(--text-2xs);
+  }
+</style>
+
+<script>
+  type Settings = {
+    theme?: "light" | "dark";
+    font?: string;
+    size?: string;
+    lines?: string;
+    contrast?: boolean;
+    motion?: boolean;
+  };
+
+  const KEY = "site-settings";
+  const GROUPS = ["theme", "size", "lines", "font"] as const;
+
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>("#settings-button")!;
+  const panel = document.querySelector<HTMLElement>("#settings-panel")!;
+  const heading = panel.querySelector<HTMLElement>("h2")!;
+  const other = panel.querySelector<HTMLElement>("[data-other]")!;
+  const form = panel.querySelector("form")!;
+  const contrast = form.querySelector<HTMLInputElement>('[name="contrast"]')!;
+  const motion = form.querySelector<HTMLInputElement>('[name="motion"]')!;
+  const meta = document.querySelector<HTMLMetaElement>(
+    'meta[name="color-scheme"]',
+  )!;
+  const deviceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const read = (): Settings => {
+    try {
+      return JSON.parse(localStorage.getItem(KEY) ?? "{}") ?? {};
+    } catch {
+      return {};
+    }
+  };
+
+  // Held here as well as in storage, so settings still work if it is blocked
+  let settings = read();
+
+  const setData = (name: string, value?: string) => {
+    if (value) root.dataset[name] = value;
+    else delete root.dataset[name];
+  };
+
+  /** Mirrors the inline script in SiteHead.astro, and updates the controls */
+  const apply = () => {
+    const { motion: reduce } = settings;
+    meta.content = settings.theme ?? "light dark";
+    GROUPS.forEach((name) => {
+      if (name !== "theme") setData(name, settings[name]);
+      form
+        .querySelectorAll<HTMLInputElement>(`[name="${name}"]`)
+        .forEach((input) => {
+          input.checked = input.value === (settings[name] ?? "");
+        });
+    });
+    setData("contrast", settings.contrast ? "more" : undefined);
+    contrast.checked = !!settings.contrast;
+    setData(
+      "motion",
+      reduce === undefined ? undefined : reduce ? "reduce" : "allow",
+    );
+    motion.checked = reduce ?? deviceMotion.matches;
+
+    // Only the older dialog has this size, so it needs a way back from here
+    other.hidden = settings.size !== "150";
+  };
+
+  const save = (changes: Settings) => {
+    settings = { ...settings, ...changes };
+    apply();
+    try {
+      // JSON.stringify drops undefined, which is how a default is stored
+      const json = JSON.stringify(settings);
+      if (json === "{}") localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, json);
+    } catch {
+      // Storage blocked: the settings still apply to this page
+    }
+  };
+
+  const toggle = (open: boolean) => {
+    panel.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    (open ? heading : button).focus();
+  };
+
+  button.addEventListener("click", () => toggle(panel.hidden));
+  panel
+    .querySelector("[data-close]")!
+    .addEventListener("click", () => toggle(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden) toggle(false);
+  });
+
+  form.addEventListener("submit", (e) => e.preventDefault());
+  form.addEventListener("change", (e) => {
+    const { name, value, checked } = e.target as HTMLInputElement;
+    save(
+      name === "motion"
+        ? { motion: checked }
+        : {
+            [name]:
+              name === "contrast" ? checked || undefined : value || undefined,
+          },
+    );
+  });
+
+  panel.querySelector("[data-reset]")!.addEventListener("click", () => {
+    settings = {};
+    save({});
+    heading.focus(); // the reset button has just been hidden
+  });
+
+  // Keep in step with the device, other tabs, and pages restored by Back
+  const sync = () => {
+    settings = read();
+    apply();
+  };
+  deviceMotion.addEventListener("change", apply);
+  addEventListener("storage", (e) => {
+    if (e.key === KEY || e.key === null) sync();
+  });
+  addEventListener("pageshow", (e) => {
+    if (e.persisted) sync();
+  });
+
+  apply();
+</script>

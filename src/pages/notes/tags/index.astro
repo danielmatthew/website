@@ -1,35 +1,67 @@
 ---
 import { getAllTags } from "../../../lib/collections";
-import { CATEGORIES, CATEGORY_LABELS } from "../../../lib/taxonomy";
-import BaseLayout from "../../../layouts/BaseLayout.astro";
-import Hero from "../../../components/Hero.astro";
+import { CATEGORIES, CATEGORY_LABELS, tagLabel } from "../../../lib/taxonomy";
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import Squiggle from "../../../components/site/Squiggle.astro";
+import TopicFilter from "../../../components/site/TopicFilter.astro";
 
 const tags = await getAllTags();
 ---
 
-<BaseLayout title="Tags">
-  <Hero title="Tags" />
-  <section aria-labelledby="categories-heading" class="content flow">
+<SiteLayout title="Tags">
+  <div class="intro">
+    <h1>Topics</h1>
+    <Squiggle />
+    <TopicFilter />
+  </div>
+
+  <section aria-labelledby="categories-heading">
     <h2 id="categories-heading">Categories</h2>
-    <ul role="list" class="flow">
+    <ul role="list">
       {CATEGORIES.map((category) => (
         <li>
-          <a href={`/notes/category/${category}/`}>
+          <a class="filter-chip" href={`/notes/category/${category}/`}>
             {CATEGORY_LABELS[category]}
           </a>
         </li>
       ))}
     </ul>
   </section>
-  <section aria-labelledby="tags-heading" class="content flow">
+
+  <section aria-labelledby="tags-heading">
     <h2 id="tags-heading">Tags</h2>
-    <ul role="list" class="flow">
+    <ul role="list">
       {[...tags].map(([tag, count]) => (
         <li>
-          <a href={`/notes/tags/${tag}/`}>#{tag}</a>{" "}
-          <span class="meta">({count})</span>
+          <a class="filter-chip" href={`/notes/tags/${tag}/`}>
+            {tagLabel(tag)} ({count})
+          </a>
         </li>
       ))}
     </ul>
   </section>
-</BaseLayout>
+</SiteLayout>
+
+<style>
+  .intro {
+    padding-block-start: 48px;
+  }
+
+  section {
+    margin-block-start: 48px;
+  }
+
+  section:last-child {
+    margin-block-end: 64px;
+  }
+
+  h2 {
+    margin-block-end: 16px;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

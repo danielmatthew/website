@@ -1,0 +1,56 @@
+---
+interface Props {
+  label: string;
+  cards: { label: string; href: string; title: string }[];
+}
+
+const { label, cards } = Astro.props;
+---
+
+<nav aria-label={label}>
+  {cards.map(({ label, href, title }) => (
+    <div>
+      <span>{label}</span>
+      <a href={href} class="title-link">
+        {title}
+      </a>
+    </div>
+  ))}
+</nav>
+
+<style>
+  /* Side by side until there is no room for two readable cards */
+  nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 14px;
+    margin-block: 48px 64px;
+  }
+
+  div {
+    padding: 18px 20px;
+    border-radius: var(--radius-card);
+    background: var(--tint);
+  }
+
+  span {
+    display: block;
+    color: var(--muted);
+    font-size: var(--text-2xs);
+  }
+
+  a {
+    max-width: 100%;
+    margin-block-start: calc(4px - var(--pad));
+    font-family: var(--serif);
+    font-weight: var(--display-weight);
+    font-size: calc(1.5rem * var(--display-scale));
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  /* A single card gets the larger size */
+  div:only-child a {
+    font-size: var(--text-h3);
+  }
+</style>

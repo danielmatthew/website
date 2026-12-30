@@ -1,0 +1,24 @@
+---
+import { getPublishedPosts } from "../../lib/collections";
+import { ARCHIVE_UNTIL } from "../../lib/taxonomy";
+import NotePanel from "../../components/site/NotePanel.astro";
+import NotesPage from "../../components/site/NotesPage.astro";
+
+const posts = (await getPublishedPosts()).filter(
+  (post) => post.data.publishedDate.getUTCFullYear() <= ARCHIVE_UNTIL,
+);
+---
+
+<NotesPage
+  title="Older notes"
+  pageTitle={`Notes from 2013 to ${ARCHIVE_UNTIL}`}
+  intro={`${posts.length} notes from 2013 to ${ARCHIVE_UNTIL}, mostly JavaScript basics. Some of it will be out of date.`}
+  posts={posts}
+>
+  <NotePanel
+    title="Newer notes"
+    text={`Everything since ${ARCHIVE_UNTIL + 1}.`}
+    href="/notes/"
+    link="Browse newer notes →"
+  />
+</NotesPage>

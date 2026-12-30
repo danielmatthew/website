@@ -1,0 +1,172 @@
+---
+import Mark from "../../images/contour/mark.svg";
+import SettingsPanel from "./SettingsPanel.astro";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/notes/", label: "Notes" },
+];
+
+const { pathname } = Astro.url;
+
+// "true" marks the section a page belongs to, "page" the page itself
+const current = (href: string) => {
+  if (pathname === href) return "page";
+  return href !== "/" && pathname.startsWith(href) ? "true" : undefined;
+};
+---
+
+<div class="column">
+  <div class="anchor">
+    <header>
+      <a href="/" class="home">
+        <Mark width={56} height={56} aria-hidden="true" />
+        <span>Dan Matthew</span>
+      </a>
+      <div class="bar">
+        <nav aria-label="Main">
+          <ul role="list">
+            {links.map(({ href, label }) => (
+              <li>
+                <a href={href} aria-current={current(href)}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <button
+          type="button"
+          id="settings-button"
+          aria-label="Display settings"
+          aria-expanded="false"
+          aria-controls="settings-panel"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M4 7h8M16 7h4M4 12h2M10 12h10M4 17h10M18 17h2"></path>
+            <circle cx="14" cy="7" r="2"></circle>
+            <circle cx="8" cy="12" r="2"></circle>
+            <circle cx="16" cy="17" r="2"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <SettingsPanel />
+  </div>
+</div>
+
+<style>
+  .anchor {
+    position: relative; /* the settings panel hangs off the bottom */
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--chip-bg);
+    color: var(--orange-text);
+  }
+
+  button[aria-expanded="true"] {
+    background: var(--orange);
+    color: var(--on-orange);
+  }
+
+  button svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (scripting: none) {
+    button {
+      display: none;
+    }
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-block: 36px 8px;
+  }
+
+  .home {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--serif);
+    font-weight: var(--display-weight);
+    font-size: var(--text-name);
+    line-height: 1.1;
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 32px;
+    background: var(--tint);
+    font-size: var(--text-s);
+  }
+
+  li a {
+    display: block;
+    padding: 10px clamp(12px, 5.4vw, 20px);
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+  }
+
+  li a:hover {
+    background: var(--chip-bg);
+    color: var(--ink);
+  }
+
+  li a[aria-current] {
+    background: var(--orange);
+    color: var(--on-orange);
+    font-weight: 600;
+  }
+
+  @media (forced-colors: active) {
+    button {
+      border: 2px solid;
+    }
+
+    li a[aria-current] {
+      outline: 2px solid;
+      outline-offset: -2px;
+    }
+
+    li a[aria-current]:focus-visible {
+      outline-width: 4px;
+      outline-offset: 2px;
+    }
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { noteTopic } from "../../lib/taxonomy";
+import FormattedDate from "../FormattedDate.astro";
+
+interface Props {
+  posts: CollectionEntry<"posts">[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul role="list">
+  {posts.map(({ id, data }) => (
+    <li>
+      <h3>
+        <a href={`/notes/${id}/`} class="title-link">
+          {data.title}
+        </a>
+      </h3>
+      <p class="meta">
+        <FormattedDate date={data.publishedDate} />
+        {noteTopic(data) && <span class="topic">{noteTopic(data)}</span>}
+      </p>
+      {data.description && <p class="summary">{data.description}</p>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  li {
+    padding-block: 20px;
+    border-block-start: 2px dotted var(--dotted);
+  }
+
+  li:last-child {
+    border-block-end: 2px dotted var(--dotted);
+  }
+
+  h3 {
+    font-size: calc(1.6875rem * var(--display-scale));
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-block-start: 6px;
+    color: var(--muted);
+    font-size: var(--text-2xs);
+  }
+
+  .summary {
+    margin-block-start: 8px;
+    color: var(--body-muted);
+    font-size: var(--text-s);
+  }
+</style>

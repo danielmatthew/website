@@ -14,7 +14,7 @@ tags:
 ---
 <figure>
 <picture>
-<img src="https://res.cloudinary.com/danmatthew/image/upload/v1691504003/Case%20Study%20Assets/talis.github.io_bootstrap-theme_forms__jblsox.webp" />
+<img src="https://res.cloudinary.com/danmatthew/image/upload/v1691504003/Case%20Study%20Assets/talis.github.io_bootstrap-theme_forms__jblsox.webp" alt="A form in Talis' teal branding. A red summary at the top links to each error, and every field has a visible label, a hint and its own error message." />
 </picture>
 <figcaption>A demonstration of the refreshed form design.</figcaption>
 </figure>
@@ -81,7 +81,7 @@ Some of the key findings were:
 
 <figure>
 <picture>
-<img src="https://res.cloudinary.com/danmatthew/image/upload/v1691504003/Case%20Study%20Assets/talis.github.io_bootstrap-theme_forms__jblsox.webp" />
+<img src="https://res.cloudinary.com/danmatthew/image/upload/v1691504003/Case%20Study%20Assets/talis.github.io_bootstrap-theme_forms__jblsox.webp" alt="The same form at full size, next to two lists: 11 guidelines, such as top-aligned labels and one question per row, and seven rules for writing validation messages." />
 </picture>
 <figcaption>The prototype I built to illustrate the range of form controls and their behaviour. The inline messages next to the start and end date fields were a particular bugbear. I made sure to add implementation guidelines to the page too – this was before I had found a public home for the design system.</figcaption>
 </figure>

@@ -1,0 +1,103 @@
+---
+/** Shared by the notes list, the archive, and the tag and category pages. */
+import type { CollectionEntry } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import NoteRows from "./NoteRows.astro";
+import Squiggle from "./Squiggle.astro";
+import TopicFilter from "./TopicFilter.astro";
+
+type Post = CollectionEntry<"posts">;
+
+interface Props {
+  title: string;
+  /** For the browser tab, if it should differ from the heading */
+  pageTitle?: string;
+  intro: string;
+  /** Newest first; grouped by year here */
+  posts: Post[];
+  /** Curated groups shown above the years */
+  highlights?: { title: string; posts: Post[] }[];
+}
+
+const { title, pageTitle = title, intro, posts, highlights = [] } = Astro.props;
+
+const years = Map.groupBy(posts, (post) =>
+  post.data.publishedDate.getUTCFullYear(),
+);
+const groups = [
+  ...highlights
+    .filter((group) => group.posts.length > 0)
+    .map((group) => ({
+      id: group.title.toLowerCase().replaceAll(" ", "-"),
+      ...group,
+    })),
+  ...[...years].map(([year, posts]) => ({
+    id: `y${year}`,
+    title: String(year),
+    posts,
+  })),
+];
+---
+
+<SiteLayout title={pageTitle}>
+  <div class="intro">
+    <h1>{title}</h1>
+    <Squiggle />
+    <p>{intro}</p>
+    <TopicFilter />
+  </div>
+
+  {groups.map(({ id, title, posts }) => (
+    <section aria-labelledby={id}>
+      <div class="group-header">
+        <h2 id={id}>{title}</h2>
+        <span>
+          {posts.length} {posts.length === 1 ? "note" : "notes"}
+        </span>
+      </div>
+      <NoteRows posts={posts} />
+    </section>
+  ))}
+
+  <div class="end">
+    <slot />
+  </div>
+</SiteLayout>
+
+<style>
+  .intro {
+    padding-block-start: 48px;
+  }
+
+  h1 {
+    overflow-wrap: break-word;
+  }
+
+  .intro p {
+    margin-block-start: 22px;
+    font-size: var(--text-intro);
+    line-height: var(--leading-intro);
+  }
+
+  section {
+    margin-block-start: 48px;
+  }
+
+  .group-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-block-end: 12px;
+  }
+
+  .group-header span {
+    color: var(--muted);
+    font-size: var(--text-2xs);
+  }
+
+  .end {
+    margin-block: 48px 64px;
+  }
+</style>

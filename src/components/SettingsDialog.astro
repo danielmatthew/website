@@ -276,6 +276,7 @@ const sizes = [
     size?: string;
     contrast?: boolean;
     motion?: boolean;
+    lines?: string;
   };
 
   const KEY = "site-settings";
@@ -322,6 +323,9 @@ const sizes = [
     if (size !== DEFAULTS.size) s.size = size;
     if (data.has("contrast")) s.contrast = true;
     if (data.has("motion")) s.motion = true;
+    // Line spacing is only set in SettingsPanel.astro: carry it through
+    const { lines } = read();
+    if (lines) s.lines = lines;
     return s;
   };
 

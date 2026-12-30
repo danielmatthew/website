@@ -1,0 +1,45 @@
+---
+/** The soft, narrow design: home, notes and projects. */
+import "../styles/site.css";
+import { Font } from "astro:assets";
+import SiteHead from "../components/SiteHead.astro";
+import SiteHeader from "../components/site/SiteHeader.astro";
+import SiteFooter from "../components/site/SiteFooter.astro";
+
+interface Props {
+  title?: string | undefined;
+  description?: string | undefined;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-gb">
+  <head>
+    <SiteHead title={title} description={description}>
+      <Font
+        cssVariable="--font-instrument-serif"
+        preload={[{ style: "normal", subset: "latin" }]}
+      />
+      <Font
+        cssVariable="--font-instrument-sans"
+        preload={[{ weight: 400, style: "normal", subset: "latin" }]}
+      />
+      <!-- Only downloads if chosen in the display settings -->
+      <Font cssVariable="--font-atkinson" />
+    </SiteHead>
+  </head>
+  <body>
+    <div class="page">
+      <a href="#main" class="skip-link">
+        Skip to content
+      </a>
+      <SiteHeader />
+      <main id="main" class="column">
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+  </body>
+</html>

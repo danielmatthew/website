@@ -53,7 +53,7 @@ jobs:
             http://localhost:4321/about/ \
             http://localhost:4321/notes/ \
             http://localhost:4321/articles/ \
-            http://localhost:4321/work/ \
+            http://localhost:4321/projects/ \
             http://localhost:4321/resume/ \
             --chrome-path "$CHROME_TEST_PATH" \
             --chromedriver-path "$CHROMEDRIVER_TEST_PATH" \

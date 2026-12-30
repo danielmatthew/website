@@ -5,9 +5,7 @@ import {
   CATEGORY_LABELS,
   type Category,
 } from "../../../lib/taxonomy";
-import BaseLayout from "../../../layouts/BaseLayout.astro";
-import Hero from "../../../components/Hero.astro";
-import PostList from "../../../components/PostList.astro";
+import NotesPage from "../../../components/site/NotesPage.astro";
 
 export function getStaticPaths() {
   return CATEGORIES.map((category) => ({ params: { category } }));
@@ -18,12 +16,8 @@ const posts = await getPostsByCategory(category);
 const label = CATEGORY_LABELS[category];
 ---
 
-<BaseLayout title={label}>
-  <Hero title={label}>
-    <p slot="header-extras">
-      {posts.length} {posts.length === 1 ? "post" : "posts"} ·{" "}
-      <a href="/notes/tags/">All tags</a>
-    </p>
-  </Hero>
-  <PostList posts={posts} />
-</BaseLayout>
+<NotesPage
+  title={label}
+  intro={`${posts.length} ${posts.length === 1 ? "post" : "posts"}, newest first.`}
+  posts={posts}
+/>

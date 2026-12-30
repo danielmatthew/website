@@ -3,12 +3,15 @@ import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { getPublishedPosts } from "../../lib/collections";
 
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import Hero from "../../components/Hero.astro";
+import { CATEGORY_LABELS, noteTopic, tagLabel } from "../../lib/taxonomy";
+import { readingMinutes } from "../../lib/reading-time";
+
+import "../../styles/prose.css";
+import SiteLayout from "../../layouts/SiteLayout.astro";
 import FormattedDate from "../../components/FormattedDate.astro";
-import Pagination from "../../components/Pagination.astro";
-import PostTaxonomy from "../../components/PostTaxonomy.astro";
 import OutdatedNotice from "../../components/OutdatedNotice.astro";
+import NextCards from "../../components/site/NextCards.astro";
+import Squiggle from "../../components/site/Squiggle.astro";
 
 interface Props {
   entry: CollectionEntry<"posts">;
@@ -44,35 +47,78 @@ const {
 } = entry.data;
 
 const { Content } = await render(entry);
+const topic = noteTopic(entry.data);
+const card = (post: CollectionEntry<"posts">, label: string) => ({
+  label,
+  href: `/notes/${post.id}/`,
+  title: post.data.title,
+});
 ---
 
-<BaseLayout title={title} description={description}>
+<SiteLayout title={title} description={description}>
   <article class="h-entry">
-    <Hero title={title}>
-      <div slot="header-extras">
-        <div class="meta">
-          <FormattedDate date={publishedDate} class="dt-published" />
-          {evergreen && updatedDate && (
-            <>
-              · Last updated{" "}
-              <FormattedDate date={updatedDate} class="dt-updated" />
-            </>
-          )}
-        </div>
-        <PostTaxonomy category={category} tags={tags} />
+    <p class="back">
+      <a href="/notes/" class="standalone-link">
+        ← All notes
+      </a>
+    </p>
+    <h1>{title}</h1>
+    <Squiggle />
+    <p class="meta">
+      <FormattedDate date={publishedDate} class="dt-published" />
+      <span aria-hidden="true">·</span>
+      <span>{readingMinutes(entry.body)} min read</span>
+      {evergreen && updatedDate && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>
+            Updated <FormattedDate date={updatedDate} class="dt-updated" />
+          </span>
+        </>
+      )}
+      {topic && <span class="topic">{topic}</span>}
+    </p>
+
+    <div class="body">
+      {!evergreen && <OutdatedNotice date={updatedDate ?? publishedDate} />}
+      {link && (
+        <p class="post-link">
+          <a class="u-bookmark-of" href={link} rel="external">
+            {link}
+          </a>
+        </p>
+      )}
+      <div class="prose e-content">
+        <Content />
       </div>
-    </Hero>
-    {!evergreen && <OutdatedNotice date={updatedDate ?? publishedDate} />}
-    {link && (
-      <p class="post-link">
-        <a class="u-bookmark-of" href={link} rel="external">
-          {link}
-        </a>
-      </p>
+    </div>
+
+    {tags.length > 0 && (
+      <div class="tags">
+        <h2 id="tags-heading">Filed under</h2>
+        <ul role="list" aria-labelledby="tags-heading">
+          <li>
+            <a
+              class="p-category filter-chip"
+              href={`/notes/category/${category}/`}
+            >
+              {CATEGORY_LABELS[category]}
+            </a>
+          </li>
+          {tags.map((tag) => (
+            <li>
+              <a class="p-category filter-chip" href={`/notes/tags/${tag}/`}>
+                {tagLabel(tag)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     )}
-    <section class="flow e-content">
-      <Content />
-    </section>
+    <p class="discuss">
+      Discuss on <a href="https://bsky.app/profile/danmatthew.co.uk">Bluesky</a>{" "}
+      or <a href="https://front-end.social/@danielm">Mastodon</a>.
+    </p>
     <footer hidden>
       <data class="p-name" value={title}></data>
       <a class="u-url" href={`https://danmatthew.co.uk/notes/${entry.id}/`}></a>
@@ -93,10 +139,70 @@ const { Content } = await render(entry);
       ></a>
     </footer>
   </article>
-  <Pagination
-    prev={prevPost}
-    next={nextPost}
-    basePath="notes"
-    label="Notes pagination"
+
+  <NextCards
+    label="More notes"
+    cards={[
+      ...(prevPost ? [card(prevPost, "Previous note")] : []),
+      ...(nextPost ? [card(nextPost, "Next note")] : []),
+    ]}
   />
-</BaseLayout>
+</SiteLayout>
+
+<style>
+  article {
+    padding-block-start: 48px;
+  }
+
+  h1 {
+    font-size: min(3.25rem * var(--display-scale), 15vw * var(--display-scale));
+    line-height: 1.06;
+    overflow-wrap: break-word;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-block-start: 22px;
+    color: var(--muted);
+    font-size: var(--text-xs);
+  }
+
+  .body {
+    margin-block-start: 36px;
+  }
+
+  .post-link {
+    margin-block-end: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .post-link a {
+    display: inline-block;
+    padding-block: 10px;
+  }
+
+  .tags {
+    margin-block-start: 40px;
+  }
+
+  .tags h2 {
+    margin-block-end: 8px;
+    font-family: var(--sans);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+
+  .tags ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .discuss {
+    margin-block-start: 28px;
+    font-size: var(--text-s);
+  }
+</style>

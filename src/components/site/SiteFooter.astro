@@ -1,0 +1,80 @@
+---
+import MarkSmall from "../../images/contour/mark-small.svg";
+
+const links = [
+  { href: "https://photos.danmatthew.co.uk", label: "Photography" },
+  { href: "https://bsky.app/profile/danmatthew.co.uk", label: "Bluesky" },
+  { href: "https://front-end.social/@danielm", label: "Mastodon" },
+  { href: "https://github.com/danielmatthew", label: "GitHub" },
+  { href: "https://codepen.io/danielmatthew", label: "CodePen" },
+  { href: "https://linkedin.com/in/danielmatthew/", label: "LinkedIn" },
+  { href: "https://noti.st/danielmatthew", label: "Notist" },
+];
+---
+
+<footer>
+  <svg
+    class="wave"
+    aria-hidden="true"
+    viewBox="0 0 1280 48"
+    preserveAspectRatio="none"
+  >
+    <path d="M0 26C160 0 320 48 480 26S800 0 960 26S1200 48 1280 20V48H0Z"></path>
+  </svg>
+  <div class="band">
+    <div class="column">
+      <p>
+        <MarkSmall width={40} height={40} aria-hidden="true" />
+        &copy; {new Date().getFullYear()} Dan Matthew
+      </p>
+      <ul role="list">
+        {links.map(({ href, label }) => (
+          <li>
+            <a rel="me external" href={href}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .wave {
+    width: 100%;
+    height: 48px;
+    fill: var(--tint-deep);
+  }
+
+  .band {
+    padding-block: 8px 64px;
+    background: var(--tint-deep);
+  }
+
+  p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-block-end: 10px;
+    color: var(--body-muted);
+    font-size: var(--text-2xs);
+  }
+
+  p :global(svg) {
+    color: var(--ink);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+    font-size: var(--text-xs);
+  }
+
+  a {
+    display: block;
+    min-width: 44px;
+    padding-block: 0.625rem;
+  }
+</style>
