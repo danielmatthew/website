@@ -50,6 +50,8 @@ jobs:
       - name: Send webmentions to Bridgy
         if: steps.new-posts.outputs.new_posts != ''
         run: |
+          failed=0
+          response=$(mktemp)
           while IFS= read -r file; do
             [ -z "$file" ] && continue
             frontmatter=$(awk 'NR==1 && /^---$/ {p=1; next} p && /^---$/ {exit} p' "$file")
@@ -71,9 +73,19 @@ jobs:
             for target in \
               "https://brid.gy/publish/mastodon" \
               "https://brid.gy/publish/bluesky"; do
-              status=$(curl -s -o /dev/null -w "%{http_code}" \
+              : > "$response"
+              # A network failure must not stop the remaining targets
+              status=$(curl -s -o "$response" -w "%{http_code}" \
                 -d "source=${source}&target=${target}" \
-                https://brid.gy/publish/webmention)
+                https://brid.gy/publish/webmention) || true
               echo "  $target → HTTP $status"
+              # Bridgy explains rejections in the response body
+              cat "$response"
+              echo
+              if [[ "$status" != 2* ]]; then
+                echo "::error::$target returned HTTP $status for $source"
+                failed=1
+              fi
             done
           done <<< "${{ steps.new-posts.outputs.new_posts }}"
+          exit "$failed"
