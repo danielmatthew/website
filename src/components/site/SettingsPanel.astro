@@ -2,7 +2,8 @@
 /**
  * Display settings: theme, text size, line spacing, reading font, more
  * contrast, reduce motion.
- * A non-modal panel, opened by #settings-button in SiteHeader.astro.
+ * A modal dialog, opened by the button in SiteHeader.astro. Changes apply
+ * straight away, so there is no Save step.
  *
  * Shares localStorage "site-settings" with SettingsDialog.astro on the older
  * pages, storing only values that differ from the defaults. The inline script
@@ -12,17 +13,15 @@ import Segments from "./Segments.astro";
 import Switch from "./Switch.astro";
 ---
 
-<section
+<dialog
   id="settings-panel"
   class="settings"
   aria-labelledby="settings-title"
-  hidden
+  closedby="any"
 >
   <div class="title">
-    <h2 id="settings-title" tabindex="-1">
-      Display settings
-    </h2>
-    <button type="button" class="pill" data-close>
+    <h1 id="settings-title">Display settings</h1>
+    <button type="button" class="pill" data-close autofocus>
       Close
     </button>
   </div>
@@ -83,20 +82,31 @@ import Switch from "./Switch.astro";
   </div>
 
   <p class="note">Saved on this device only.</p>
-</section>
+</dialog>
 
 <style>
   .settings {
-    position: absolute;
-    inset: 100% 0 auto;
-    z-index: 4; /* above the polaroids, below the grain */
-    max-width: 440px;
-    margin-inline: auto;
+    width: min(440px, calc(100% - 2 * var(--gutter)));
+    max-width: none;
+    max-height: calc(100dvh - 2 * var(--gutter));
     padding: 24px;
     border: 1px solid var(--panel-border);
     border-radius: 24px;
     background: var(--ground);
+    color: var(--ink);
     box-shadow: var(--shadow-panel);
+  }
+
+  /* Stop scrolling inside the dialog, or over the backdrop, from moving the
+     page behind it */
+  .settings:modal {
+    overscroll-behavior: contain;
+  }
+
+  .settings::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgb(26 24 21 / 0.6);
   }
 
   .title {
@@ -108,8 +118,9 @@ import Switch from "./Switch.astro";
     margin-block-end: 20px;
   }
 
-  h2 {
+  h1 {
     font-size: var(--text-name);
+    line-height: 1.15;
   }
 
   button {
@@ -166,9 +177,8 @@ import Switch from "./Switch.astro";
   const GROUPS = ["theme", "size", "lines", "font"] as const;
 
   const root = document.documentElement;
-  const button = document.querySelector<HTMLButtonElement>("#settings-button")!;
-  const panel = document.querySelector<HTMLElement>("#settings-panel")!;
-  const heading = panel.querySelector<HTMLElement>("h2")!;
+  const panel = document.querySelector<HTMLDialogElement>("#settings-panel")!;
+  const close = panel.querySelector<HTMLButtonElement>("[data-close]")!;
   const other = panel.querySelector<HTMLElement>("[data-other]")!;
   const form = panel.querySelector("form")!;
   const contrast = form.querySelector<HTMLInputElement>('[name="contrast"]')!;
@@ -231,19 +241,29 @@ import Switch from "./Switch.astro";
     }
   };
 
-  const toggle = (open: boolean) => {
-    panel.hidden = !open;
-    button.setAttribute("aria-expanded", String(open));
-    (open ? heading : button).focus();
-  };
+  close.addEventListener("click", () => panel.close());
 
-  button.addEventListener("click", () => toggle(panel.hidden));
-  panel
-    .querySelector("[data-close]")!
-    .addEventListener("click", () => toggle(false));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !panel.hidden) toggle(false);
-  });
+  // Invoker commands are Baseline only since Dec 2025: open it by hand where missing
+  if (!("commandForElement" in HTMLButtonElement.prototype)) {
+    document
+      .querySelector('[commandfor="settings-panel"]')!
+      .addEventListener("click", () => panel.showModal());
+  }
+
+  // Safari has no closedby: close on a press that starts and ends outside
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const isOutside = ({ clientX: x, clientY: y }: PointerEvent) => {
+      const box = panel.getBoundingClientRect();
+      return x < box.left || x > box.right || y < box.top || y > box.bottom;
+    };
+    let pressedOutside = false;
+    panel.addEventListener("pointerdown", (e) => {
+      pressedOutside = isOutside(e);
+    });
+    panel.addEventListener("pointerup", (e) => {
+      if (pressedOutside && isOutside(e)) panel.close();
+    });
+  }
 
   form.addEventListener("submit", (e) => e.preventDefault());
   form.addEventListener("change", (e) => {
@@ -261,7 +281,7 @@ import Switch from "./Switch.astro";
   panel.querySelector("[data-reset]")!.addEventListener("click", () => {
     settings = {};
     save({});
-    heading.focus(); // the reset button has just been hidden
+    close.focus(); // the reset button has just been hidden
   });
 
   // Keep in step with the device, other tabs, and pages restored by Back
