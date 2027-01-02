@@ -9,7 +9,7 @@
  * pages, storing only values that differ from the defaults. The inline script
  * in SiteHead.astro applies them before first paint.
  */
-import Segments from "./Segments.astro";
+import RadioGroup from "./RadioGroup.astro";
 import Switch from "./Switch.astro";
 ---
 
@@ -27,7 +27,7 @@ import Switch from "./Switch.astro";
   </div>
 
   <form>
-    <Segments
+    <RadioGroup
       legend="Theme"
       name="theme"
       options={[
@@ -36,7 +36,7 @@ import Switch from "./Switch.astro";
         ["dark", "Dark"],
       ]}
     />
-    <Segments
+    <RadioGroup
       legend="Text size"
       name="size"
       options={[
@@ -45,7 +45,7 @@ import Switch from "./Switch.astro";
         ["125", "Larger"],
       ]}
     />
-    <Segments
+    <RadioGroup
       legend="Line spacing"
       name="lines"
       options={[
@@ -53,7 +53,7 @@ import Switch from "./Switch.astro";
         ["relaxed", "Relaxed"],
       ]}
     />
-    <Segments
+    <RadioGroup
       legend="Reading font"
       name="font"
       options={[

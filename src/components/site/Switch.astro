@@ -36,8 +36,41 @@ const id = `settings-${name}`;
     height: 24px;
     /* Centred on the first line of its label */
     margin: calc(0.4375rem + 0.5lh - 12px) 0 0;
-    accent-color: var(--orange-text);
+    appearance: none;
+    border: 2px solid var(--ink);
+    border-radius: 7px;
     cursor: pointer;
+  }
+
+  /* Matches the radio buttons in RadioGroup.astro */
+  input:hover,
+  div:has(label:hover) input {
+    background: var(--chip-bg);
+  }
+
+  div input:checked:checked {
+    background: var(--orange);
+  }
+
+  input:checked::before {
+    content: "";
+    display: block;
+    width: 7px;
+    height: 12px;
+    margin: 1px auto 0;
+    border: solid var(--on-orange);
+    border-width: 0 3px 3px 0;
+    rotate: 45deg;
+  }
+
+  @media (forced-colors: active) {
+    input {
+      appearance: auto;
+    }
+
+    input:checked::before {
+      content: none;
+    }
   }
 
   label {

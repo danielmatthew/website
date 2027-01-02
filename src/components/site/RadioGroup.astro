@@ -1,0 +1,87 @@
+---
+/** A setting with a few choices, as radio buttons. The first is the default. */
+interface Props {
+  legend: string;
+  name: string;
+  options: [value: string, label: string][];
+}
+
+const { legend, name, options } = Astro.props;
+---
+
+<fieldset>
+  <legend>{legend}</legend>
+  <div class="options">
+    {options.map(([value, label], i) => (
+      <label>
+        <input type="radio" name={name} value={value} checked={i === 0} />
+        {label}
+      </label>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: var(--text-s);
+    cursor: pointer;
+  }
+
+  input {
+    flex: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  /* Not :focus-visible, which Safari drops when arrow keys move the choice */
+  input:focus {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  label:hover input {
+    background: var(--chip-bg);
+  }
+
+  /* A dark dot on orange: orange alone is too faint against the light theme */
+  label input:checked {
+    background: radial-gradient(
+      circle,
+      var(--on-orange) 4.5px,
+      var(--orange) 5px
+    );
+  }
+
+  @media (forced-colors: active) {
+    input {
+      appearance: auto;
+    }
+  }
+</style>
